@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { registerSchema } from '@izone/shared';
 import { validate } from '../middleware/validate.js';
 import { requireAuth } from '../middleware/auth.js';
-import { db, consentRecords, refreshTokens, users } from '../db/index.js';
+import { db, consentRecords, refreshTokens, therapists, users } from '../db/index.js';
 import { Conflict, Unauthorized } from '../lib/errors.js';
 import {
   REFRESH_COOKIE,
@@ -31,12 +31,29 @@ const loginSchema = z.object({
 
 // ─── Routes ──────────────────────────────────────────────────────────────
 
+// Stable, URL-safe profile key derived from the therapist's name. The random
+// suffix keeps two "Jane Doe"s from colliding without an extra uniqueness query.
+function therapistSlug(name: string): string {
+  const base = name
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+  return `${base || 'therapist'}-${randomUUID().slice(0, 8)}`;
+}
+
 // Registration captures informed consent in the same transaction as the user
-// record — a member never exists without a consent record. New members get the
-// MEMBER role and are logged in immediately (access token + refresh cookie).
+// record — an account never exists without a consent record. Members are live
+// immediately; a THERAPIST signup also creates a linked therapist profile that
+// stays unlisted (active=false) until an admin reviews it, so unvetted
+// profiles never appear in care matching. Both are logged in right away.
 authRouter.post('/register', validate(registerSchema), async (req, res, next) => {
   try {
-    const { email, password, name, consent } = req.body as z.infer<typeof registerSchema>;
+    const { email, password, name, consent, accountType, gender } = req.body as z.infer<
+      typeof registerSchema
+    >;
 
     const [existing] = await db
       .select({ id: users.id })
@@ -46,11 +63,12 @@ authRouter.post('/register', validate(registerSchema), async (req, res, next) =>
     if (existing) throw Conflict('An account with this email already exists');
 
     const passwordHash = await bcrypt.hash(password, 12);
+    const role = accountType === 'THERAPIST' ? 'THERAPIST' : 'MEMBER';
 
     const user = await db.transaction(async (tx) => {
       const [created] = await tx
         .insert(users)
-        .values({ email, passwordHash, name, role: 'MEMBER', active: true })
+        .values({ email, passwordHash, name, role, active: true })
         .returning();
       await tx.insert(consentRecords).values({
         userId: created!.id,
@@ -59,6 +77,18 @@ authRouter.post('/register', validate(registerSchema), async (req, res, next) =>
         ipAddress: req.ip?.slice(0, 45) ?? null,
         userAgent: req.headers['user-agent']?.slice(0, 500) ?? null,
       });
+      if (accountType === 'THERAPIST') {
+        await tx.insert(therapists).values({
+          slug: therapistSlug(name),
+          userId: created!.id,
+          name,
+          // Validation guarantees gender is present for THERAPIST signups.
+          gender: gender!,
+          // Hidden from browse/matching until an admin approves the profile.
+          active: false,
+          acceptingNewClients: false,
+        });
+      }
       return created!;
     });
 

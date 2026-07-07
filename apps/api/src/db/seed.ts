@@ -287,30 +287,6 @@ async function seedTherapists() {
   console.log(`✓ Upserted ${therapistSeeds.length} therapists`);
 }
 
-// ─── Therapist login accounts (Phase 4a messaging) ─────────────────────────
-// Each therapist gets a user account (role THERAPIST) so they can reply to
-// messages. Idempotent: created once, then linked via therapists.user_id.
-
-async function seedTherapistAccounts() {
-  const password = process.env.SEED_THERAPIST_PASSWORD ?? 'Therapist!2026';
-  const passwordHash = await bcrypt.hash(password, 12);
-  const rows = await db.select().from(therapists);
-  for (const t of rows) {
-    const email = `${t.slug}@therapists.izone.local`;
-    let [u] = await db.select({ id: users.id }).from(users).where(eq(users.email, email)).limit(1);
-    if (!u) {
-      [u] = await db
-        .insert(users)
-        .values({ email, passwordHash, name: t.name, role: 'THERAPIST', active: true })
-        .returning({ id: users.id });
-    }
-    if (u && t.userId !== u.id) {
-      await db.update(therapists).set({ userId: u.id }).where(eq(therapists.id, t.id));
-    }
-  }
-  console.log(`✓ Ensured ${rows.length} therapist login accounts (password: ${password})`);
-}
-
 // ─── Availability slots (Phase 3 booking) ──────────────────────────────────
 // Generate bookable slots for the next two weeks (weekdays, a few times a day)
 // for every accepting therapist. Stored as UTC instants; idempotent via the
@@ -480,7 +456,6 @@ async function main() {
   await seedAdmin();
   await seedItems();
   await seedTherapists();
-  await seedTherapistAccounts();
   await seedSlots();
   await seedExercises();
   await client.end();

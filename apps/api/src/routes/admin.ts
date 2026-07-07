@@ -1,6 +1,13 @@
 import { Router, type Request } from 'express';
-import { and, desc, eq, sql } from 'drizzle-orm';
-import type { AdminMatchDTO, AdminMatchesDTO, AdminMatchDetailDTO } from '@izone/shared';
+import { and, asc, desc, eq, sql } from 'drizzle-orm';
+import {
+  adminTherapistUpdateSchema,
+  type AdminMatchDTO,
+  type AdminMatchesDTO,
+  type AdminMatchDetailDTO,
+  type AdminTherapistsDTO,
+  type AdminTherapistUpdateInput,
+} from '@izone/shared';
 import {
   db,
   assignments,
@@ -15,10 +22,87 @@ import {
 import { ok } from '../lib/api-helpers.js';
 import { NotFound } from '../lib/errors.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { toTherapistProfileDTO } from '../modules/therapists/profile-dto.js';
 
 export const adminRouter = Router();
 
 // Everything under /api/admin is SUPER_ADMIN-only oversight.
+
+// ─── Therapist roster & approval ────────────────────────────────────────────
+// Self-registered therapists start unlisted (active = false); this is where an
+// admin reviews and flips them live. Also covers pausing/unlisting later on.
+
+adminRouter.get('/therapists', requireAuth, requireRole('SUPER_ADMIN'), async (_req, res, next) => {
+  try {
+    const rows = await db
+      .select({ therapist: therapists, email: users.email })
+      .from(therapists)
+      .leftJoin(users, eq(users.id, therapists.userId))
+      .orderBy(asc(therapists.active), desc(therapists.createdAt));
+
+    const counts = await db
+      .select({ therapistId: therapistSelections.therapistId, n: sql<number>`count(*)::int` })
+      .from(therapistSelections)
+      .groupBy(therapistSelections.therapistId);
+    const countById = new Map(counts.map((c) => [c.therapistId, c.n]));
+
+    const list = rows.map((r) =>
+      toTherapistProfileDTO(r.therapist, r.email ?? null, countById.get(r.therapist.id) ?? 0),
+    );
+
+    const stats: AdminTherapistsDTO['stats'] = {
+      total: list.length,
+      pendingReview: list.filter((t) => !t.active).length,
+      live: list.filter((t) => t.active).length,
+      accepting: list.filter((t) => t.active && t.acceptingNewClients).length,
+    };
+
+    res.json(ok({ therapists: list, stats } satisfies AdminTherapistsDTO));
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.patch(
+  '/therapists/:id',
+  requireAuth,
+  requireRole('SUPER_ADMIN'),
+  validate(adminTherapistUpdateSchema),
+  async (req: Request<{ id: string }>, res, next) => {
+    try {
+      const input = req.body as AdminTherapistUpdateInput;
+      // Schema keys map 1:1 onto therapist columns, and validation has already
+      // stripped anything else — copy over only the fields that were sent.
+      const set: Record<string, unknown> = {};
+      for (const [key, value] of Object.entries(input)) {
+        if (value !== undefined) set[key] = value;
+      }
+      const [updated] = await db
+        .update(therapists)
+        .set(set as Partial<typeof therapists.$inferInsert>)
+        .where(eq(therapists.id, req.params.id))
+        .returning();
+      if (!updated) throw NotFound('Therapist not found');
+
+      const [account] = updated.userId
+        ? await db
+            .select({ email: users.email })
+            .from(users)
+            .where(eq(users.id, updated.userId))
+            .limit(1)
+        : [];
+      const [count] = await db
+        .select({ n: sql<number>`count(*)::int` })
+        .from(therapistSelections)
+        .where(eq(therapistSelections.therapistId, updated.id));
+
+      res.json(ok(toTherapistProfileDTO(updated, account?.email ?? null, count?.n ?? 0)));
+    } catch (err) {
+      next(err);
+    }
+  },
+);
 
 // ─── All member↔therapist matches ──────────────────────────────────────────
 

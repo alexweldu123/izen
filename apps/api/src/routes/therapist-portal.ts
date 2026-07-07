@@ -3,11 +3,14 @@ import { and, asc, count, desc, eq, gt, isNull } from 'drizzle-orm';
 import {
   addAvailabilitySchema,
   scheduleSessionSchema,
+  therapistProfileUpdateSchema,
   type AssignmentDTO,
   type AvailabilitySlotDTO,
   type ClientDetailDTO,
   type ClientSummaryDTO,
   type JournalEntryDTO,
+  type MyTherapistProfileDTO,
+  type TherapistProfileUpdateInput,
   type TherapistSessionDTO,
 } from '@izone/shared';
 import {
@@ -33,6 +36,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { decryptText } from '../lib/crypto.js';
 import { hasTherapistMemberRelationship, therapistIdForUser } from '../lib/identity.js';
+import { toTherapistProfileDTO } from '../modules/therapists/profile-dto.js';
 import { toExerciseDTO } from '../modules/tools/dto.js';
 import { planReminders, wallTimeToUtc } from '../modules/sessions/scheduling.js';
 
@@ -76,6 +80,63 @@ async function buildAssignmentDTO(a: Assignment, counterpartName: string): Promi
 }
 
 // ─── Roster: the members this therapist works with ─────────────────────────
+
+// ─── My profile (self-service) ──────────────────────────────────────────────
+// The therapist's own public profile: read it and edit everything except the
+// listing (`active`) flag, which stays an admin approval.
+
+async function profilePayload(
+  t: typeof therapists.$inferSelect,
+  userId: string,
+): Promise<MyTherapistProfileDTO> {
+  const [u] = await db
+    .select({ email: users.email })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  const [c] = await db
+    .select({ n: count() })
+    .from(therapistSelections)
+    .where(eq(therapistSelections.therapistId, t.id));
+  return toTherapistProfileDTO(t, u?.email ?? null, Number(c?.n ?? 0));
+}
+
+therapistPortalRouter.get('/profile', requireAuth, async (req, res, next) => {
+  try {
+    const therapistId = await requireTherapist(req.user!.sub);
+    const [row] = await db.select().from(therapists).where(eq(therapists.id, therapistId)).limit(1);
+    if (!row) throw NotFound('Profile not found');
+    res.json(ok(await profilePayload(row, req.user!.sub)));
+  } catch (err) {
+    next(err);
+  }
+});
+
+therapistPortalRouter.patch(
+  '/profile',
+  requireAuth,
+  validate(therapistProfileUpdateSchema),
+  async (req, res, next) => {
+    try {
+      const therapistId = await requireTherapist(req.user!.sub);
+      const input = req.body as TherapistProfileUpdateInput;
+      // Schema keys map 1:1 onto therapist columns; copy only what was sent.
+      const set: Record<string, unknown> = {};
+      for (const [key, value] of Object.entries(input)) {
+        if (value !== undefined) set[key] = value;
+      }
+      const [updated] = await db
+        .update(therapists)
+        .set(set as Partial<typeof therapists.$inferInsert>)
+        .where(eq(therapists.id, therapistId))
+        .returning();
+      if (!updated) throw NotFound('Profile not found');
+      res.json(ok(await profilePayload(updated, req.user!.sub)));
+    } catch (err) {
+      next(err);
+    }
+  },
+);
 
 therapistPortalRouter.get('/clients', requireAuth, async (req, res, next) => {
   try {

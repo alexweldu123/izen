@@ -24,6 +24,8 @@ import { ExercisePlayerPage, exerciseLoader } from './ExercisePlayerPage';
 import { AssignmentsPage } from './AssignmentsPage';
 import { CareGoalsPage } from './CareGoalsPage';
 import { AdminMatchesPage } from './AdminMatchesPage';
+import { AdminTherapistsPage } from './AdminTherapistsPage';
+import { MyProfilePage } from './MyProfilePage';
 import { AdminMatchDetailPage } from './AdminMatchDetailPage';
 import { ItemsPage, itemsLoader } from './ItemsPage';
 import { ItemDetailPage, itemDetailLoader } from './ItemDetailPage';
@@ -51,12 +53,14 @@ export const routes: RouteObject[] = [
       { path: 'tools/journal', Component: withRole(JournalPage, ['MEMBER']) },
       { path: 'therapists/:slug/book', Component: withRole(BookingPage, ['MEMBER']) },
       // Admin-only
+      { path: 'admin/therapists', Component: withRole(AdminTherapistsPage, ['SUPER_ADMIN']) },
       { path: 'admin/matches', Component: withRole(AdminMatchesPage, ['SUPER_ADMIN']) },
       { path: 'admin/matches/:id', Component: withRole(AdminMatchDetailPage, ['SUPER_ADMIN']) },
       // Therapist-only
       { path: 'clients', Component: withRole(ClientsPage, ['THERAPIST']) },
       { path: 'clients/:memberId', Component: withRole(ClientDetailPage, ['THERAPIST']) },
       { path: 'availability', Component: withRole(AvailabilityPage, ['THERAPIST']) },
+      { path: 'profile', Component: withRole(MyProfilePage, ['THERAPIST']) },
       // Shared by members + therapists
       {
         path: 'account',

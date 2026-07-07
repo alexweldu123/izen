@@ -88,18 +88,40 @@ export const consentInputSchema = z.object({
 });
 export type ConsentInput = z.infer<typeof consentInputSchema>;
 
-export const registerSchema = z.object({
-  email: z.string().email('Invalid email').max(255),
-  password: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .max(128)
-    .regex(/[a-z]/, 'Must include a lowercase letter')
-    .regex(/[A-Z]/, 'Must include an uppercase letter')
-    .regex(/[0-9]/, 'Must include a number'),
-  name: z.string().min(1, 'Name is required').max(255),
-  consent: consentInputSchema,
-});
+// Declared here (not with the Phase 2 therapist schemas below) because
+// registration needs it: a therapist account captures gender at signup for
+// care matching.
+export const therapistGenderSchema = z.enum(['FEMALE', 'MALE', 'NONBINARY']);
+export type TherapistGender = z.infer<typeof therapistGenderSchema>;
+
+/**
+ * Which kind of account is being created. Members get care right away;
+ * therapists also get a linked (unlisted) therapist profile that an admin
+ * reviews before it appears in matching.
+ */
+export const accountTypeSchema = z.enum(['MEMBER', 'THERAPIST']);
+export type AccountType = z.infer<typeof accountTypeSchema>;
+
+export const registerSchema = z
+  .object({
+    email: z.string().email('Invalid email').max(255),
+    password: z
+      .string()
+      .min(8, 'Password must be at least 8 characters')
+      .max(128)
+      .regex(/[a-z]/, 'Must include a lowercase letter')
+      .regex(/[A-Z]/, 'Must include an uppercase letter')
+      .regex(/[0-9]/, 'Must include a number'),
+    name: z.string().min(1, 'Name is required').max(255),
+    consent: consentInputSchema,
+    accountType: accountTypeSchema.default('MEMBER'),
+    // Required when accountType is THERAPIST; drives gender-preference matching.
+    gender: therapistGenderSchema.optional(),
+  })
+  .refine((d) => d.accountType !== 'THERAPIST' || d.gender !== undefined, {
+    message: 'Please select a gender for your therapist profile',
+    path: ['gender'],
+  });
 export type RegisterInput = z.infer<typeof registerSchema>;
 
 // =============================================================================
@@ -270,8 +292,7 @@ export const THERAPIST_MODALITIES = [
 ] as const;
 export type TherapistModality = (typeof THERAPIST_MODALITIES)[number];
 
-export const therapistGenderSchema = z.enum(['FEMALE', 'MALE', 'NONBINARY']);
-export type TherapistGender = z.infer<typeof therapistGenderSchema>;
+// (therapistGenderSchema lives in the Auth section above — registration uses it.)
 
 // ─── Browse / filter ─────────────────────────────────────────────────────
 
@@ -739,6 +760,96 @@ export interface AdminMatchesDTO {
     matchesWithoutSession: number;
   };
 }
+
+// ─── Therapist roster & approval ────────────────────────────────────────
+
+/** One therapist as the admin roster sees them — full profile, including unapproved. */
+export interface AdminTherapistDTO {
+  id: string;
+  slug: string;
+  name: string;
+  title: string;
+  credentials: string;
+  bio: string;
+  gender: TherapistGender;
+  photoUrl: string | null;
+  introVideoUrl: string | null;
+  specialties: string[];
+  modalities: string[];
+  languages: string[];
+  yearsExperience: number;
+  city: string | null;
+  region: string | null;
+  country: string | null;
+  sessionFormats: SessionFormat[];
+  handlesHighAcuity: boolean;
+  openSlots: number;
+  /** Email of the linked login account, or null for seeded profiles without one. */
+  email: string | null;
+  /** Whether the profile is visible in client browse/matching. */
+  active: boolean;
+  acceptingNewClients: boolean;
+  /** Members who currently have this therapist selected. */
+  clientCount: number;
+  createdAt: string;
+}
+
+export interface AdminTherapistsDTO {
+  therapists: AdminTherapistDTO[];
+  stats: {
+    total: number;
+    /** Signed up but not yet approved (active = false). */
+    pendingReview: number;
+    /** Approved and visible to clients. */
+    live: number;
+    /** Live and currently accepting new clients. */
+    accepting: number;
+  };
+}
+
+/**
+ * Profile fields a therapist can edit about themselves — everything except
+ * the listing (`active`) toggle, which is admin approval. All optional;
+ * nullable strings accept null to clear the value.
+ */
+const therapistProfileUpdateFields = {
+  acceptingNewClients: z.boolean().optional(),
+  name: z.string().min(1, 'Name is required').max(160).optional(),
+  title: z.string().max(160).optional(),
+  credentials: z.string().max(120).optional(),
+  bio: z.string().max(5000).optional(),
+  gender: therapistGenderSchema.optional(),
+  photoUrl: z.string().url('Must be a valid URL').max(1000).nullable().optional(),
+  introVideoUrl: z.string().url('Must be a valid URL').max(1000).nullable().optional(),
+  specialties: z.array(z.string().min(1).max(40)).max(20).optional(),
+  modalities: z.array(z.string().min(1).max(40)).max(20).optional(),
+  languages: z.array(z.string().min(1).max(40)).max(20).optional(),
+  yearsExperience: z.number().int().min(0).max(80).optional(),
+  city: z.string().max(120).nullable().optional(),
+  region: z.string().max(120).nullable().optional(),
+  country: z.string().max(80).nullable().optional(),
+  sessionFormats: z.array(sessionFormatSchema).min(1, 'Offer at least one format').optional(),
+  handlesHighAcuity: z.boolean().optional(),
+  openSlots: z.number().int().min(0).max(99).optional(),
+};
+
+/** Self-service edits from the therapist portal. At least one field required. */
+export const therapistProfileUpdateSchema = z
+  .object(therapistProfileUpdateFields)
+  .refine((d) => Object.keys(d).length > 0, { message: 'Nothing to update' });
+export type TherapistProfileUpdateInput = z.infer<typeof therapistProfileUpdateSchema>;
+
+/** Admin edits — every profile field plus the listing (approval) toggle. */
+export const adminTherapistUpdateSchema = z
+  .object({ active: z.boolean().optional(), ...therapistProfileUpdateFields })
+  .refine((d) => Object.keys(d).length > 0, { message: 'Nothing to update' });
+export type AdminTherapistUpdateInput = z.infer<typeof adminTherapistUpdateSchema>;
+
+/**
+ * A therapist's own profile as the portal shows it — the same full shape the
+ * admin roster uses (the email is their own account's).
+ */
+export type MyTherapistProfileDTO = AdminTherapistDTO;
 
 /**
  * Operational drill-in for one match. Deliberately excludes clinical content

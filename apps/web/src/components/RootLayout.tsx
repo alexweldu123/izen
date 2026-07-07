@@ -114,12 +114,13 @@ function navForRole(role: UserRole): NavItem[] {
         { to: '/availability', label: 'Availability', icon: 'calendar' },
         { to: '/tools/assigned', label: 'Assigned work', icon: 'clipboard' },
         { to: '/tools/goals', label: 'Care goals', icon: 'heart' },
+        { to: '/profile', label: 'My profile', icon: 'user' },
       ];
     case 'SUPER_ADMIN':
       return [
         home,
         { to: '/admin/matches', label: 'Matches', icon: 'heart' },
-        { to: '/therapists', label: 'Therapists', icon: 'users' },
+        { to: '/admin/therapists', label: 'Therapists', icon: 'users' },
         { to: '/items', label: 'Content', icon: 'doc' },
       ];
     default:
