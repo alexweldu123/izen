@@ -541,50 +541,196 @@ function AppShell({ user }: { user: AuthUser }) {
 
 // ─── Public layout (anonymous / loading) ────────────────────────────────────
 
-const topLink =
-  'rounded-md px-3 py-2 text-sm font-medium text-primary-100 transition hover:bg-white/10 hover:text-white';
+const PUBLIC_LINKS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/therapists', label: 'Therapists' },
+  { to: '/safety', label: 'Safety' },
+];
+
+// Glass navbar link — active page gets a filled pill so location is visible.
+function publicLinkClass(isActive: boolean): string {
+  return `rounded-full px-3.5 py-2 text-sm font-medium transition ${
+    isActive
+      ? 'bg-muted text-foreground'
+      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+  }`;
+}
 
 function PublicLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  // Close the mobile menu whenever navigation happens.
+  useEffect(() => setMenuOpen(false), [pathname]);
+
   return (
-    <div className="flex min-h-screen flex-col bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
-      <header className="border-primary-950/40 from-primary-800 to-primary-900 text-primary-50 shadow-elevated sticky top-0 z-30 border-b bg-gradient-to-r">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
-          <Brand onColor />
-          <div className="flex items-center gap-1">
-            <Link to="/" className={topLink}>
-              Home
-            </Link>
-            <Link to="/therapists" className={topLink}>
-              Therapists
-            </Link>
-            <Link to="/safety" className={topLink}>
-              Safety
-            </Link>
-            <Link to="/login" className={topLink}>
+    <div className="bg-background text-foreground flex min-h-screen flex-col">
+      {/* Translucent "glass" nav — lets the hero gradient glow through. */}
+      <header className="border-border bg-background/80 sticky top-0 z-30 border-b backdrop-blur-md">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+          <Brand />
+
+          {/* Desktop links */}
+          <div className="hidden items-center gap-1 md:flex">
+            {PUBLIC_LINKS.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.end}
+                className={({ isActive }) => publicLinkClass(isActive)}
+              >
+                {l.label}
+              </NavLink>
+            ))}
+            <span className="bg-border mx-2 h-6 w-px" aria-hidden="true" />
+            <Link to="/login" className={publicLinkClass(false)}>
               Log in
             </Link>
             <Link
               to="/register"
-              className="text-primary-800 hover:bg-primary-50 rounded-md bg-white px-3 py-2 text-sm font-semibold transition active:scale-[0.98]"
+              className="bg-action text-on-action shadow-elevated ml-1 rounded-full px-4 py-2 text-sm font-semibold transition hover:opacity-90 active:scale-[0.98]"
             >
               Get started
             </Link>
-            <ThemeToggle compact onColor />
+            <ThemeToggle compact />
+          </div>
+
+          {/* Mobile: CTA stays visible, everything else in the menu */}
+          <div className="flex items-center gap-2 md:hidden">
+            <Link
+              to="/register"
+              className="bg-action text-on-action rounded-full px-3.5 py-2 text-sm font-semibold transition active:scale-[0.98]"
+            >
+              Get started
+            </Link>
+            <button
+              type="button"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((o) => !o)}
+              className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-2 transition"
+            >
+              <Icon name={menuOpen ? 'close' : 'menu'} className="h-5 w-5" />
+            </button>
           </div>
         </nav>
+
+        {/* Mobile menu panel */}
+        {menuOpen && (
+          <div className="border-border bg-surface shadow-elevated-lg border-t md:hidden">
+            <div className="mx-auto max-w-7xl space-y-1 px-4 py-3 sm:px-6">
+              {PUBLIC_LINKS.map((l) => (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.end}
+                  className={({ isActive }) =>
+                    `block rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                      isActive
+                        ? 'bg-muted text-foreground'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    }`
+                  }
+                >
+                  {l.label}
+                </NavLink>
+              ))}
+              <Link
+                to="/login"
+                className="text-muted-foreground hover:bg-muted hover:text-foreground block rounded-lg px-3 py-2.5 text-sm font-medium transition"
+              >
+                Log in
+              </Link>
+              <div className="border-border flex items-center justify-between border-t pt-2">
+                <span className="text-muted-foreground px-3 text-xs">Theme</span>
+                <ThemeToggle />
+              </div>
+            </div>
+          </div>
+        )}
       </header>
 
       <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
         <Outlet />
       </main>
 
-      <footer className="border-t border-neutral-200 dark:border-neutral-800">
-        <div className="mx-auto max-w-7xl px-4 py-6 text-sm text-neutral-500 sm:px-6 lg:px-8 dark:text-neutral-400">
-          © {new Date().getFullYear()} izone. If you are in crisis, use “Get help now”.
-        </div>
-      </footer>
-
+      <PublicFooter />
       <GetHelpNow />
+    </div>
+  );
+}
+
+function PublicFooter() {
+  return (
+    <footer className="border-border bg-surface border-t">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+        {/* Brand + mission */}
+        <div className="sm:col-span-2 lg:col-span-1">
+          <Brand />
+          <p className="text-muted-foreground mt-3 max-w-xs text-sm">
+            Private mental-health check-ins and support that meets you where you are.
+          </p>
+        </div>
+
+        <FooterColumn
+          title="Explore"
+          links={[
+            { to: '/', label: 'Home' },
+            { to: '/therapists', label: 'Find a therapist' },
+            { to: '/items', label: 'Resources' },
+          ]}
+        />
+        <FooterColumn
+          title="Get started"
+          links={[
+            { to: '/register', label: 'Create an account' },
+            { to: '/login', label: 'Log in' },
+          ]}
+        />
+        <div>
+          <h2 className="text-foreground text-sm font-semibold">Safety</h2>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <Link
+                to="/safety"
+                className="text-muted-foreground hover:text-foreground text-sm transition"
+              >
+                Crisis resources
+              </Link>
+            </li>
+          </ul>
+          <p className="text-muted-foreground mt-4 text-xs leading-relaxed">
+            izone is not an emergency service. If you're in immediate danger, contact your local
+            emergency number.
+          </p>
+        </div>
+      </div>
+      <div className="border-border border-t">
+        <div className="text-muted-foreground mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-sm sm:px-6 lg:px-8">
+          <span>© {new Date().getFullYear()} izone. All rights reserved.</span>
+          <span>If you are in crisis, use “Get help now”.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterColumn({ title, links }: { title: string; links: { to: string; label: string }[] }) {
+  return (
+    <div>
+      <h2 className="text-foreground text-sm font-semibold">{title}</h2>
+      <ul className="mt-3 space-y-2">
+        {links.map((l) => (
+          <li key={l.to}>
+            <Link
+              to={l.to}
+              className="text-muted-foreground hover:text-foreground text-sm transition"
+            >
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -660,6 +806,7 @@ const ICON_PATHS: Record<string, ReactNode> = {
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
   'chevron-left': <path d="M15 6l-6 6 6 6" />,
   'chevron-right': <path d="M9 6l6 6-6 6" />,
   'chevron-down': <path d="M6 9l6 6 6-6" />,

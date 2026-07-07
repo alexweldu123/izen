@@ -2,6 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../lib/auth';
+import {
+  AuthError,
+  AuthField,
+  AuthShell,
+  AuthSubmit,
+  PasswordInput,
+  authInputClass,
+} from '../components/AuthShell';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -25,67 +33,53 @@ export function LoginPage() {
     }
   }
 
-  const inputClass =
-    'w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-neutral-700 dark:bg-neutral-900';
-
   return (
-    <div className="mx-auto max-w-md">
+    <AuthShell
+      title="Welcome back"
+      subtitle="Pick up right where you left off — at your pace."
+      below={
+        <p className="text-muted-foreground mt-6 text-center text-sm">
+          New to izone?{' '}
+          <Link
+            to="/register"
+            className="text-action font-medium underline underline-offset-4 transition hover:opacity-80"
+          >
+            Create an account
+          </Link>
+        </p>
+      }
+    >
       <Helmet>
         <title>Log in · izone</title>
       </Helmet>
-      <h1 className="text-3xl font-bold tracking-tight">Welcome back</h1>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-5">
-        <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium">
-            Email
-          </label>
+      <form onSubmit={onSubmit} className="space-y-5">
+        <AuthField label="Email" htmlFor="email">
           <input
             id="email"
             type="email"
             required
             autoComplete="email"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={inputClass}
+            className={authInputClass}
           />
-        </div>
-        <div>
-          <label htmlFor="password" className="mb-1.5 block text-sm font-medium">
-            Password
-          </label>
-          <input
+        </AuthField>
+
+        <AuthField label="Password" htmlFor="password">
+          <PasswordInput
             id="password"
-            type="password"
-            required
-            autoComplete="current-password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass}
+            onChange={setPassword}
+            autoComplete="current-password"
           />
-        </div>
+        </AuthField>
 
-        {error && (
-          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
+        {error && <AuthError>{error}</AuthError>}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="bg-primary-700 hover:bg-primary-800 w-full rounded-md px-4 py-3 text-sm font-semibold text-white transition disabled:opacity-60"
-        >
-          {submitting ? 'Logging in…' : 'Log in'}
-        </button>
+        <AuthSubmit submitting={submitting} label="Log in" busyLabel="Logging in…" />
       </form>
-
-      <p className="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
-        New to izone?{' '}
-        <Link to="/register" className="text-primary-700 dark:text-primary-400 underline">
-          Create an account
-        </Link>
-      </p>
-    </div>
+    </AuthShell>
   );
 }

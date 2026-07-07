@@ -31,12 +31,12 @@ function LandingHome() {
         <HeroDecor />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
           {/* Copy */}
-          <div className="text-center lg:text-left">
+          <div className="animate-fade-up text-center lg:text-left">
             <span className="border-primary-200 bg-surface/70 text-primary-800 shadow-elevated dark:border-primary-800 dark:bg-primary-950/40 dark:text-primary-200 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium backdrop-blur">
               <LeafIcon className="h-4 w-4" />
               Mental health care, made human
             </span>
-            <h1 className="text-foreground mt-6 text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-foreground mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               Care that meets you{' '}
               <span className="text-action relative whitespace-nowrap">
                 <span
@@ -135,6 +135,20 @@ function LandingHome() {
           </div>
         </section>
 
+        {/* ── Voices (social proof) ───────────────────────────────────── */}
+        <section className="mt-20">
+          <SectionHeading
+            eyebrow="In their words"
+            title="Gentle, private, at your pace"
+            subtitle="What people tell us matters most: it never feels like a test, and it never rushes you."
+          />
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <TestimonialCard key={t.name} t={t} />
+            ))}
+          </div>
+        </section>
+
         {/* ── Safety reassurance ──────────────────────────────────────── */}
         <section className="border-primary-200 from-primary-50 to-accent-50/60 shadow-elevated dark:border-primary-900/50 dark:from-primary-950/40 dark:to-primary-900/20 mt-20 overflow-hidden rounded-[2rem] border bg-gradient-to-br p-8 sm:p-10">
           <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
@@ -143,7 +157,9 @@ function LandingHome() {
                 <ShieldHeartIcon className="h-6 w-6" />
               </span>
               <div>
-                <h2 className="text-xl font-bold tracking-tight">You're never on your own</h2>
+                <h2 className="font-display text-xl font-semibold tracking-tight">
+                  You're never on your own
+                </h2>
                 <p className="text-muted-foreground mt-1 max-w-xl text-sm">
                   Crisis support is reachable from every screen. If your check-in suggests you need
                   immediate help, we'll surface it right away.
@@ -158,6 +174,20 @@ function LandingHome() {
             </Link>
           </div>
         </section>
+
+        {/* ── FAQ ─────────────────────────────────────────────────────── */}
+        <section className="mt-20">
+          <SectionHeading
+            eyebrow="Questions"
+            title="Good to know"
+            subtitle="Short, honest answers — no fine print."
+          />
+          <div className="mx-auto mt-12 max-w-3xl space-y-3">
+            {FAQS.map((f) => (
+              <FaqItem key={f.q} q={f.q} a={f.a} />
+            ))}
+          </div>
+        </section>
       </div>
 
       {/* ── Final CTA (full-bleed band) ─────────────────────────────── */}
@@ -167,7 +197,7 @@ function LandingHome() {
           <div className="bg-primary-300/10 absolute -bottom-24 -left-10 h-72 w-72 rounded-full blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-3xl px-6 py-16 text-center sm:py-20">
-          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Ready when you are
           </h2>
           <p className="text-primary-50/90 mx-auto mt-3 max-w-xl">
@@ -237,6 +267,52 @@ const FEATURES: Feature[] = [
   },
 ];
 
+// PLACEHOLDER testimonials — replace with real, consented quotes before launch.
+// Deliberately modest: experience of the product only, no clinical-outcome
+// claims (those need clinician + legal sign-off for a health product).
+type Testimonial = { quote: string; name: string; context: string };
+
+const TESTIMONIALS: Testimonial[] = [
+  {
+    quote: 'The check-in felt like someone gently asking how I was — not like filling in a form.',
+    name: 'Sara M.',
+    context: 'Member',
+  },
+  {
+    quote: 'I liked that nothing was shared until I said so. It made being honest a lot easier.',
+    name: 'Daniel K.',
+    context: 'Member',
+  },
+  {
+    quote: 'Knowing “Get help now” is on every screen made the whole thing feel safer to try.',
+    name: 'Hanna T.',
+    context: 'Member',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Is izone therapy?',
+    a: 'No. izone starts with a short, validated check-in and helps you find support that fits — including connecting with a therapist. The check-in summary is plain language, never a diagnosis.',
+  },
+  {
+    q: 'Is my information private?',
+    a: 'Yes. Your responses are encrypted and nothing is shared without your explicit say-so. You stay in control of who sees what, always.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'The check-in is free, and creating an account is free. If you go on to book sessions with a therapist, pricing is shown clearly before you commit to anything.',
+  },
+  {
+    q: 'What are the GAD-7 and PHQ-9?',
+    a: 'They are short, clinically validated questionnaires used worldwide to understand anxiety (GAD-7) and low mood (PHQ-9). Each takes about a minute, and your results are explained in plain language.',
+  },
+  {
+    q: 'What if I need help right away?',
+    a: 'izone is not an emergency service. If you are in immediate danger, contact your local emergency number. The “Get help now” button on every screen lists crisis resources you can reach right now.',
+  },
+];
+
 // ─── Presentational helpers ───────────────────────────────────────────────────
 
 function SectionHeading({
@@ -254,7 +330,9 @@ function SectionHeading({
         <span className="bg-action h-1.5 w-1.5 rounded-full" />
         {eyebrow}
       </span>
-      <h2 className="mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h2>
+      <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        {title}
+      </h2>
       <p className="text-muted-foreground mt-3 text-pretty">{subtitle}</p>
     </div>
   );
@@ -289,6 +367,39 @@ function FeatureCard({ feature, wide }: { feature: Feature; wide: boolean }) {
   );
 }
 
+function TestimonialCard({ t }: { t: Testimonial }) {
+  return (
+    <figure className="border-border bg-surface shadow-elevated flex flex-col rounded-2xl border p-6">
+      <QuoteIcon className="text-primary-300 dark:text-primary-700 h-7 w-7" />
+      <blockquote className="text-foreground mt-3 flex-1 text-sm leading-relaxed">
+        {t.quote}
+      </blockquote>
+      <figcaption className="mt-5 flex items-center gap-3">
+        <span className="bg-primary-100 text-primary-700 dark:bg-primary-900/60 dark:text-primary-200 flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold">
+          {t.name.charAt(0)}
+        </span>
+        <div className="leading-tight">
+          <p className="text-foreground text-sm font-semibold">{t.name}</p>
+          <p className="text-muted-foreground text-xs">{t.context}</p>
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+// Native <details> accordion — keyboard/screen-reader friendly with zero JS.
+function FaqItem({ q, a }: { q: string; a: string }) {
+  return (
+    <details className="group border-border bg-surface shadow-elevated open:border-primary-200 dark:open:border-primary-800/60 rounded-2xl border transition">
+      <summary className="text-foreground flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-6 py-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        {q}
+        <ChevronIcon className="text-muted-foreground h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" />
+      </summary>
+      <p className="text-muted-foreground px-6 pb-5 text-sm leading-relaxed">{a}</p>
+    </details>
+  );
+}
+
 function HeroDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -311,7 +422,10 @@ function HeroDecor() {
 // A stylised "today's check-in" card. Purely decorative, hidden from a11y tree.
 function PreviewCard() {
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-sm">
+    <div
+      aria-hidden="true"
+      className="animate-fade-up relative mx-auto w-full max-w-sm [animation-delay:120ms]"
+    >
       <div className="from-primary-200/40 to-accent-200/30 dark:from-primary-800/30 dark:to-primary-900/20 pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br blur-2xl" />
       <div className="border-border bg-surface/80 shadow-elevated-lg rounded-3xl border p-5 backdrop-blur">
         <div className="flex items-center gap-3">
@@ -394,6 +508,22 @@ function Sparkline({ className }: IconProps) {
         fill="currentColor"
         opacity="0.1"
       />
+    </svg>
+  );
+}
+
+function QuoteIcon({ className }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M6.5 11c-.3 0-.6 0-.9.1.4-1.6 1.5-2.9 3-3.6a.75.75 0 0 0-.6-1.4C5.4 7.2 3.75 9.9 3.75 13v1.25A3.25 3.25 0 0 0 7 17.5h.25a3.25 3.25 0 0 0 0-6.5H6.5Zm10 0c-.3 0-.6 0-.9.1.4-1.6 1.5-2.9 3-3.6a.75.75 0 0 0-.6-1.4c-2.6 1.1-4.25 3.8-4.25 6.9v1.25a3.25 3.25 0 0 0 3.25 3.25h.25a3.25 3.25 0 0 0 0-6.5h-.75Z" />
+    </svg>
+  );
+}
+
+function ChevronIcon({ className }: IconProps) {
+  return (
+    <svg {...base(className)}>
+      <path d="M6 9l6 6 6-6" />
     </svg>
   );
 }

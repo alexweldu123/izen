@@ -2,6 +2,14 @@ import { useState, type FormEvent } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../lib/auth';
+import {
+  AuthError,
+  AuthField,
+  AuthShell,
+  AuthSubmit,
+  PasswordInput,
+  authInputClass,
+} from '../components/AuthShell';
 
 // Version of the informed-consent document the member is agreeing to. Bump this
 // whenever the consent copy changes so the captured record stays accurate.
@@ -41,113 +49,81 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
+    <AuthShell
+      title="Create your account"
+      subtitle="A few details to get started, then a short check-in."
+      below={
+        <p className="text-muted-foreground mt-6 text-center text-sm">
+          Already have an account?{' '}
+          <Link
+            to="/login"
+            className="text-action font-medium underline underline-offset-4 transition hover:opacity-80"
+          >
+            Log in
+          </Link>
+        </p>
+      }
+    >
       <Helmet>
         <title>Create your account · izone</title>
       </Helmet>
-      <h1 className="text-3xl font-bold tracking-tight">Create your account</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-        A few details to get started, then a short check-in.
-      </p>
 
-      <form onSubmit={onSubmit} className="mt-8 space-y-5">
-        <Field label="Name" htmlFor="name">
+      <form onSubmit={onSubmit} className="space-y-5">
+        <AuthField label="Name" htmlFor="name">
           <input
             id="name"
             type="text"
             required
+            autoComplete="name"
+            placeholder="Your name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className={inputClass}
+            className={authInputClass}
           />
-        </Field>
-        <Field label="Email" htmlFor="email">
+        </AuthField>
+        <AuthField label="Email" htmlFor="email">
           <input
             id="email"
             type="email"
             required
             autoComplete="email"
+            placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className={inputClass}
+            className={authInputClass}
           />
-        </Field>
-        <Field
+        </AuthField>
+        <AuthField
           label="Password"
           htmlFor="password"
           hint="At least 8 characters, with upper, lower, and a number."
         >
-          <input
+          <PasswordInput
             id="password"
-            type="password"
-            required
-            autoComplete="new-password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass}
+            onChange={setPassword}
+            autoComplete="new-password"
           />
-        </Field>
+        </AuthField>
 
-        <label className="flex items-start gap-3 rounded-lg border border-neutral-200 p-4 text-sm dark:border-neutral-800">
+        <label className="border-border bg-background hover:border-border-strong flex cursor-pointer items-start gap-3 rounded-xl border p-4 text-sm transition">
           <input
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
-            className="mt-0.5 h-4 w-4"
+            className="accent-action mt-0.5 h-4 w-4 shrink-0 cursor-pointer"
           />
-          <span className="text-neutral-700 dark:text-neutral-300">
+          <span className="text-foreground">
             I have read and agree to the informed-consent agreement, including how my information is
             used to support my care.{' '}
-            <span className="text-neutral-500">(version {CONSENT_VERSION})</span>
+            <span className="text-muted-foreground">(version {CONSENT_VERSION})</span>
           </span>
         </label>
 
-        {error && (
-          <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
+        {error && <AuthError>{error}</AuthError>}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="bg-primary-700 hover:bg-primary-800 w-full rounded-md px-4 py-3 text-sm font-semibold text-white transition disabled:opacity-60"
-        >
-          {submitting ? 'Creating account…' : 'Create account'}
-        </button>
+        <AuthSubmit submitting={submitting} label="Create account" busyLabel="Creating account…" />
       </form>
-
-      <p className="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
-        Already have an account?{' '}
-        <Link to="/login" className="text-primary-700 dark:text-primary-400 underline">
-          Log in
-        </Link>
-      </p>
-    </div>
-  );
-}
-
-const inputClass =
-  'w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-neutral-700 dark:bg-neutral-900';
-
-function Field({
-  label,
-  htmlFor,
-  hint,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  hint?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium">
-        {label}
-      </label>
-      {children}
-      {hint && <p className="mt-1 text-xs text-neutral-500">{hint}</p>}
-    </div>
+    </AuthShell>
   );
 }
