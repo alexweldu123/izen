@@ -19,7 +19,7 @@
       // in `src/lib/theme.ts` — keep the two in sync.
       (function () {
         try {
-          var t = localStorage.getItem('theme') || 'system';
+          var t = localStorage.getItem('theme') || 'light';
           var sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
           if (t === 'dark' || (t === 'system' && sys)) {
             document.documentElement.classList.add('dark');

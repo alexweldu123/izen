@@ -16,3 +16,4 @@ coverage
 uploads
 apps/api/uploads
 deploy/ssl
+**/*.tsbuildinfo

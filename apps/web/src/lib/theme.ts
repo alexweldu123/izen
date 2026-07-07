@@ -5,7 +5,7 @@ const STORAGE_KEY = 'theme';
 
 // Module-level store. SSR-safe: `window` is only touched inside the
 // browser-only init function and event handlers.
-let theme: Theme = 'system';
+let theme: Theme = 'light';
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -81,10 +81,10 @@ function subscribe(cb: () => void) {
   };
 }
 
-const getServerSnapshot = (): Theme => 'system';
+const getServerSnapshot = (): Theme => 'light';
 
 /**
- * Reactive theme. On the first server render this returns `'system'` to
+ * Reactive theme. On the first server render this returns `'light'` to
  * keep markup stable across hydration; the resolved theme syncs in on
  * mount when `initTheme()` runs.
  */
