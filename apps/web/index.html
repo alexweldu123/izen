@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      // Apply theme BEFORE first paint to avoid FOUC. Mirrors the logic
+      // in `src/lib/theme.ts` — keep the two in sync.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme') || 'system';
+          var sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (t === 'dark' || (t === 'system' && sys)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <!--app-head-->
+  </head>
+  <body class="bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary-700 focus:px-4 focus:py-2 focus:text-white"
+      >Skip to content</a
+    >
+    <div id="root"><!--ssr-outlet--></div>
+    <!-- Referenced here so Vite's prod build treats it as the client entry.
+         In dev SSR it lives in `tail` (which is never flushed by the streaming
+         renderer); React's `bootstrapModules` injects the actual script tag. -->
+    <script type="module" src="/src/entry-client.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+node_modules
+dist
+build
+.cache
+.parcel-cache
+.turbo
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea
+
+# Test / coverage
+coverage
+.nyc_output
+
+# Vite
+.vite
+
+# Local file storage (dev)
+uploads/
+
+# Build outputs
+apps/web/dist
+apps/api/dist
+packages/*/dist
+
+# Local media uploads (dev only)
+apps/api/uploads/

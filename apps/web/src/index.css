@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode: `dark:` Tailwind utilities apply when `.dark`
+   is set on <html> (or any ancestor). The pre-hydration script in
+   index.html sets it before paint to avoid FOUC. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* izone brand — a calming teal. Telehealth / mental-health products lean on
+     cool, low-arousal greens and teals to feel safe, steady, and unhurried. */
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+  --color-primary-950: #042f2e;
+
+  /* Warm accent — a soft amber for small moments of human warmth (used
+     sparingly so the palette stays calm, never clinical-cold). */
+  --color-accent-50: #fffbeb;
+  --color-accent-100: #fef3c7;
+  --color-accent-200: #fde68a;
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+  --color-accent-800: #92400e;
+  --color-accent-900: #78350f;
+  --color-accent-950: #451a03;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Accessibility-first semantic tokens (izone Design System)
+   Every foreground/background pair below is WCAG-verified. See docs/DESIGN_SYSTEM.md
+   for the full spec, contrast ratios, and usage rules.
+
+   Tokens are mapped to runtime CSS variables (--ds-*) so a single `.dark`
+   override flips the whole theme. Tailwind utilities generated: bg-background,
+   bg-surface, text-foreground, text-muted-foreground, border-border,
+   border-border-strong, ring-ring, bg-action/text-on-action, bg-destructive,
+   bg-success, bg-warning, etc.
+
+   IMPORTANT: For interactive teal, use `action` (contrast-safe), NOT raw
+   `primary-600` for white text — teal-600 on white is only 3.74:1 (fails AA). */
+@theme {
+  --color-background: var(--ds-bg);
+  --color-surface: var(--ds-surface);
+  --color-foreground: var(--ds-fg);
+  --color-muted: var(--ds-muted);
+  --color-muted-foreground: var(--ds-muted-fg);
+  --color-border: var(--ds-border);
+  --color-border-strong: var(--ds-border-strong);
+  --color-ring: var(--ds-ring);
+
+  --color-action: var(--ds-action);
+  --color-on-action: var(--ds-on-action);
+  --color-destructive: var(--ds-destructive);
+  --color-on-destructive: var(--ds-on-destructive);
+  --color-success: var(--ds-success);
+  --color-on-success: var(--ds-on-success);
+  --color-warning: var(--ds-warning);
+  --color-on-warning: var(--ds-on-warning);
+
+  /* Modern soft elevation. Two-layer shadows read as gentle depth, not a hard
+     drop. Used in light mode; dark mode separates surfaces by tier + border. */
+  --shadow-elevated: 0 1px 2px -1px rgb(15 23 42 / 0.08), 0 6px 16px -4px rgb(15 23 42 / 0.1);
+  --shadow-elevated-lg: 0 2px 4px -2px rgb(15 23 42 / 0.1), 0 14px 32px -8px rgb(15 23 42 / 0.18);
+}
+
+:root {
+  color-scheme: light; /* native controls, scrollbars match the theme */
+  /* Light — soft slate-50 canvas (avoids pure-white glare for anxious users) */
+  --ds-bg: #f8fafc; /* slate-50  */
+  --ds-surface: #ffffff; /* cards lift above the canvas */
+  --ds-fg: #0f172a; /* slate-900 · 17.06:1 on bg (AAA) */
+  --ds-muted: #f1f5f9; /* slate-100 · muted fills */
+  --ds-muted-fg: #475569; /* slate-600 · 7.24:1 on bg (AAA) */
+  --ds-border: #e2e8f0; /* slate-200 · dividers (decorative) */
+  --ds-border-strong: #64748b; /* slate-500 · inputs/controls (≥3:1) */
+  --ds-ring: #0f766e; /* teal-700 · focus ring */
+
+  --ds-action: #0f766e; /* teal-700 · 5.47:1 w/ white (AA) */
+  --ds-on-action: #ffffff;
+  --ds-destructive: #dc2626; /* red-600 · 4.83:1 w/ white (AA) */
+  --ds-on-destructive: #ffffff;
+  --ds-success: #15803d; /* green-700 · 5.02:1 w/ white (AA) */
+  --ds-on-success: #ffffff;
+  --ds-warning: #fbbf24; /* amber-400 · dark text only */
+  --ds-on-warning: #0f172a; /* slate-900 · 10.69:1 on amber (AAA) */
+}
+
+.dark {
+  color-scheme: dark;
+  /* Dark — layered elevation (deep base → lifted surfaces). A deep desaturated
+     navy rather than pure black: reduces halation for sensitive users while
+     reading as a modern, dimensional dark theme. Tiers are distinct so
+     surface/muted no longer collide (fixes invisible hovers). */
+  --ds-bg: #0a0f1c; /* deep base */
+  --ds-surface: #151e33; /* elevation 1 · cards (1.15:1 over bg) */
+  --ds-muted: #26334f; /* elevation 2 · fills & hover (1.32:1 over surface) */
+  --ds-fg: #f1f5f9; /* slate-100 · 15.15:1 on surface (AAA) */
+  --ds-muted-fg: #9aa8c2; /* 6.92:1 on surface (AAA) */
+  --ds-border: #33456a; /* visible divider · 1.74:1 on surface */
+  --ds-border-strong: #64748b; /* slate-500 · inputs/controls ≥3:1 every tier */
+  --ds-ring: #2dd4bf; /* teal-400 · 8.92:1 on surface */
+
+  --ds-action: #2dd4bf; /* teal-400 · filled with DARK text */
+  --ds-on-action: #04131c; /* 10.12:1 on teal-400 (AAA) */
+  --ds-destructive: #dc2626; /* red-600 · 4.83:1 w/ white (AA) */
+  --ds-on-destructive: #ffffff;
+  --ds-success: #15803d; /* green-700 · 5.02:1 w/ white (AA) */
+  --ds-on-success: #ffffff;
+  --ds-warning: #fbbf24; /* amber-400 · dark text only */
+  --ds-on-warning: #0f172a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+/* Accessibility-first base layer */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  /* Crisper type rendering — a small but real perceived-quality lift */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Allow full-bleed (100vw) sections without spawning a horizontal scrollbar.
+     `clip` (not `hidden`) avoids creating a scroll container, so sticky/position
+     behaviour is preserved. */
+  overflow-x: clip;
+}
+
+/* Calm branded text selection (kept low-opacity so text stays readable) */
+::selection {
+  background-color: color-mix(in oklab, var(--color-action) 28%, transparent);
+}
+
+/* Always-visible keyboard focus. NEVER remove this without an equivalent
+   replacement (WCAG 2.4.7). Pointer clicks don't trigger :focus-visible. */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

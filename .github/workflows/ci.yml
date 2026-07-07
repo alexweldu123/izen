@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: Typecheck, lint, build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: izone
+          POSTGRES_USER: izone
+          POSTGRES_PASSWORD: izone
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U izone -d izone"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          DATABASE_URL: postgresql://izone:izone@localhost:5432/izone
+          JWT_ACCESS_SECRET: "0000000000000000000000000000000000000000000000000000000000000000"
+          JWT_REFRESH_SECRET: "1111111111111111111111111111111111111111111111111111111111111111"
