@@ -114,10 +114,19 @@ illustration — but for **text/CTAs always go through `action` / `destructive` 
 
 ## 3. Typography
 
-izone uses the system sans stack (`--font-sans`) — fast, no web-font FOIT, and
-respects the user's OS font (including dyslexia-friendly overrides). This beats
-the generator's Lora/Raleway suggestion for a clinical tool: no layout shift, no
-network dependency, maximal legibility.
+Two roles, two stacks:
+
+- **Body & UI text — system sans** (`--font-sans` → `font-sans`, the default).
+  Fast, no web-font FOIT, and respects the user's OS font (including
+  dyslexia-friendly overrides). For body copy in a clinical tool this beats any
+  web font: no layout shift, no network dependency, maximal legibility.
+- **Display headings — Fraunces** (`--font-display` → `font-display`). A warm
+  serif used **only** for large headings (h1/h2) on marketing and auth surfaces
+  (landing, login, register) to signal human warmth. Loaded in `index.html` via
+  Google Fonts with `display=swap` and weights limited to **500/600** — so use
+  `font-semibold`, not `font-bold`, on `font-display` headings (700 isn't
+  loaded and would faux-bold). Georgia is the metric fallback. Never use it for
+  body text, labels, clinical data, or anything below ~20px.
 
 - **Body minimum 16px** (never below; 16px also prevents iOS input auto-zoom).
 - **Line-height 1.5–1.75** for body; supports cognitive accessibility.
