@@ -55,7 +55,7 @@ export function ConversationPage() {
   }
 
   if (status !== 'authenticated' || !thread) {
-    return <p className="text-neutral-500">Loading conversation…</p>;
+    return <p className="text-muted-foreground">Loading conversation…</p>;
   }
 
   const { conversation, viewerRole, messages, attachmentsPolicy } = thread;
@@ -66,7 +66,7 @@ export function ConversationPage() {
         <title>{conversation.counterpartName} · Messages · izone</title>
       </Helmet>
 
-      <header className="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-neutral-800">
+      <header className="border-border flex items-center justify-between gap-3 border-b pb-4">
         <div>
           <Link
             to="/messages"
@@ -86,7 +86,7 @@ export function ConversationPage() {
         )}
       </header>
 
-      <p className="bg-primary-50 dark:bg-primary-950/30 mt-3 rounded-md p-3 text-xs text-neutral-600 dark:text-neutral-400">
+      <p className="bg-primary-50 dark:bg-primary-950/30 text-muted-foreground mt-3 rounded-md p-3 text-xs">
         {conversation.responseExpectation}
       </p>
 
@@ -94,7 +94,7 @@ export function ConversationPage() {
 
       <div className="mt-4 flex-1 space-y-3">
         {messages.length === 0 ? (
-          <p className="py-8 text-center text-sm text-neutral-500">
+          <p className="text-muted-foreground py-8 text-center text-sm">
             No messages yet. Say hello to start the conversation.
           </p>
         ) : (
@@ -104,14 +104,12 @@ export function ConversationPage() {
               <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                 <div
                   className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm ${
-                    mine
-                      ? 'bg-primary-600 text-white'
-                      : 'bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100'
+                    mine ? 'bg-primary-600 text-white' : 'bg-muted text-foreground'
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{m.body}</p>
                   <p
-                    className={`mt-1 text-[10px] ${mine ? 'text-primary-100' : 'text-neutral-500'}`}
+                    className={`mt-1 text-[10px] ${mine ? 'text-primary-100' : 'text-muted-foreground'}`}
                   >
                     {formatDateTime(m.createdAt)}
                     {mine && m.readAt ? ' · Read' : ''}
@@ -132,7 +130,7 @@ export function ConversationPage() {
 
       <form
         onSubmit={send}
-        className="sticky bottom-0 mt-4 border-t border-neutral-200 bg-white pt-3 dark:border-neutral-800 dark:bg-neutral-950"
+        className="border-border bg-surface sticky bottom-0 mt-4 border-t pt-3"
         data-thread-composer
       >
         <textarea
@@ -143,10 +141,10 @@ export function ConversationPage() {
           }}
           rows={2}
           placeholder="Write a message…"
-          className="focus:border-primary-500 focus:ring-primary-500 w-full resize-none rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+          className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface w-full resize-none rounded-lg border px-3 py-2 text-sm outline-none focus:ring-1"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="text-[11px] text-neutral-400">{attachmentsPolicy}</span>
+          <span className="text-muted-foreground text-[11px]">{attachmentsPolicy}</span>
           <button
             type="submit"
             disabled={sending || !body.trim()}
@@ -209,11 +207,10 @@ function AssignWork({ memberId }: { memberId: string }) {
     }
   }
 
-  const inputClass =
-    'w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900';
+  const inputClass = 'w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-sm';
 
   return (
-    <div className="mt-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-800">
+    <div className="border-border mt-3 rounded-lg border p-3">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -271,7 +268,7 @@ function AssignWork({ memberId }: { memberId: string }) {
             >
               {busy ? 'Assigning…' : 'Assign'}
             </button>
-            {msg && <span className="text-sm text-neutral-500">{msg}</span>}
+            {msg && <span className="text-muted-foreground text-sm">{msg}</span>}
           </div>
         </div>
       )}

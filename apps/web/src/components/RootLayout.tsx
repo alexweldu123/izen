@@ -27,7 +27,7 @@ function ThemeToggle({
       className={`inline-flex items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium transition ${
         onColor
           ? 'text-primary-100 hover:bg-white/10 hover:text-white'
-          : 'text-neutral-600 hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white'
+          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
       }`}
     >
       <Icon name={THEME_ICON[theme]} className="h-4 w-4" />
@@ -225,7 +225,7 @@ function SidebarBody({
             title="Log out"
             aria-label="Log out"
             onClick={handleLogout}
-            className="rounded-md p-2 text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+            className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-2 transition"
           >
             <Icon name="logout" className="h-4 w-4" />
           </button>
@@ -246,7 +246,7 @@ function SidebarBody({
             <button
               type="button"
               title="Log out"
-              className="inline-flex items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+              className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center gap-2 rounded-md px-2.5 py-2 text-sm font-medium transition"
               onClick={handleLogout}
             >
               <Icon name="logout" className="h-4 w-4" />
@@ -340,7 +340,7 @@ function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={`Language: ${current.label}`}
         title="Change language"
-        className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-200/60 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-white"
+        className="text-muted-foreground hover:bg-muted hover:text-foreground inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition"
       >
         <Icon name="globe" className="h-4 w-4" />
         <span>{current.code.toUpperCase()}</span>
@@ -488,7 +488,7 @@ function AppShell({ user }: { user: AuthUser }) {
   }
 
   return (
-    <div className="min-h-screen bg-white text-neutral-900 lg:flex dark:bg-neutral-950 dark:text-neutral-100">
+    <div className="bg-background text-foreground min-h-screen lg:flex">
       {/* Desktop sidebar (collapsible to an icon rail) */}
       <aside
         className={`border-primary-950/40 from-primary-800 to-primary-950 sticky top-0 hidden h-screen shrink-0 overflow-y-auto border-r bg-gradient-to-b transition-[width] duration-200 lg:block ${
@@ -499,12 +499,12 @@ function AppShell({ user }: { user: AuthUser }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="flex items-center justify-between border-b border-neutral-200 px-4 py-3 lg:hidden dark:border-neutral-800">
+      <header className="border-border flex items-center justify-between border-b px-4 py-3 lg:hidden">
         <button
           type="button"
           aria-label="Open menu"
           onClick={() => setOpen(true)}
-          className="rounded-md p-2 text-neutral-600 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+          className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md p-2"
         >
           <Icon name="menu" className="h-5 w-5" />
         </button>
@@ -527,8 +527,8 @@ function AppShell({ user }: { user: AuthUser }) {
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 lg:px-10">
           <Outlet />
         </main>
-        <footer className="border-t border-neutral-200 dark:border-neutral-800">
-          <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-neutral-500 lg:px-10 dark:text-neutral-400">
+        <footer className="border-border border-t">
+          <div className="text-muted-foreground mx-auto max-w-6xl px-6 py-6 text-sm lg:px-10">
             © {new Date().getFullYear()} izone. If you are in crisis, use “Get help now”.
           </div>
         </footer>

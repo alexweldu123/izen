@@ -9,7 +9,7 @@ import { formatDateTime } from '../lib/datetime';
 const SESSION_STATUS_STYLES: Record<string, string> = {
   BOOKED: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200',
   COMPLETED: 'bg-primary-100 text-primary-800 dark:bg-primary-900/50 dark:text-primary-200',
-  CANCELLED: 'bg-neutral-200 text-neutral-600 dark:bg-neutral-700 dark:text-neutral-300',
+  CANCELLED: 'bg-muted text-muted-foreground',
   NO_SHOW: 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200',
 };
 
@@ -54,7 +54,7 @@ function PersonCard({
               name
             )}
             {badge && (
-              <span className="rounded-full bg-neutral-200 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-600 uppercase dark:bg-neutral-700 dark:text-neutral-300">
+              <span className="bg-muted text-muted-foreground rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase">
                 {badge}
               </span>
             )}
@@ -173,7 +173,7 @@ export function AdminMatchDetailPage() {
               </div>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                  SESSION_STATUS_STYLES[s.status] ?? 'bg-neutral-200 text-neutral-700'
+                  SESSION_STATUS_STYLES[s.status] ?? 'bg-muted text-foreground'
                 }`}
               >
                 {s.status.charAt(0) + s.status.slice(1).toLowerCase().replace('_', ' ')}

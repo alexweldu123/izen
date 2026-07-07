@@ -45,7 +45,7 @@ export function ToolsHubPage() {
         <title>Tools · izone</title>
       </Helmet>
       <h1 className="text-3xl font-bold tracking-tight">Self-guided tools</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         Small things you can do between sessions, at your own pace. Nothing here tracks streaks.
       </p>
 
@@ -54,10 +54,10 @@ export function ToolsHubPage() {
           <Link
             key={t.to}
             to={t.to}
-            className="hover:border-primary-300 rounded-2xl border border-neutral-200 bg-white p-6 transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
+            className="hover:border-primary-300 border-border bg-surface rounded-2xl border p-6 transition hover:shadow-md"
           >
             <h2 className="font-semibold">{t.title}</h2>
-            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{t.body}</p>
+            <p className="text-muted-foreground mt-1 text-sm">{t.body}</p>
           </Link>
         ))}
       </div>

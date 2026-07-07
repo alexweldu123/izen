@@ -72,7 +72,7 @@ export function ExercisePlayerPage() {
       >
         ← Exercises
       </Link>
-      <div className="mt-2 flex items-center gap-3 text-sm text-neutral-500">
+      <div className="text-muted-foreground mt-2 flex items-center gap-3 text-sm">
         <span className="bg-primary-50 text-primary-800 dark:bg-primary-950/50 dark:text-primary-200 rounded-full px-2.5 py-0.5 font-medium">
           {exercise.category === 'CBT'
             ? 'CBT'
@@ -81,7 +81,7 @@ export function ExercisePlayerPage() {
         <span>{exercise.durationMin} min</span>
       </div>
       <h1 className="mt-2 text-3xl font-bold tracking-tight">{exercise.title}</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">{exercise.summary}</p>
+      <p className="text-muted-foreground mt-2">{exercise.summary}</p>
 
       <ol className="mt-6 space-y-3">
         {exercise.steps.map((s, i) => (
@@ -89,12 +89,12 @@ export function ExercisePlayerPage() {
             <span className="bg-primary-100 text-primary-800 dark:bg-primary-900/60 dark:text-primary-200 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-semibold">
               {i + 1}
             </span>
-            <p className="pt-0.5 text-neutral-800 dark:text-neutral-200">{s}</p>
+            <p className="text-foreground pt-0.5">{s}</p>
           </li>
         ))}
       </ol>
 
-      <div className="mt-8 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+      <div className="border-border mt-8 border-t pt-6">
         {done ? (
           <p className="rounded-lg bg-green-50 p-4 text-sm font-medium text-green-800 dark:bg-green-950/40 dark:text-green-300">
             ✓ Nicely done. This is saved to your activity.
@@ -109,7 +109,7 @@ export function ExercisePlayerPage() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               rows={2}
-              className="focus:border-primary-500 focus:ring-primary-500 mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+              className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface mt-1 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1"
             />
             <button
               type="button"

@@ -63,7 +63,7 @@ export function JournalPage() {
     }
   }
 
-  if (status !== 'authenticated') return <p className="text-neutral-500">Loading…</p>;
+  if (status !== 'authenticated') return <p className="text-muted-foreground">Loading…</p>;
 
   return (
     <div className="max-w-2xl">
@@ -74,11 +74,11 @@ export function JournalPage() {
         ← Tools
       </Link>
       <h1 className="mt-1 text-2xl font-bold tracking-tight">Journal</h1>
-      <p className="mt-1 text-sm text-neutral-500">
+      <p className="text-muted-foreground mt-1 text-sm">
         Encrypted and private. Nothing is shared with your therapist unless you choose to share it.
       </p>
 
-      <div className="mt-6 rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
+      <div className="border-border mt-6 rounded-2xl border p-5">
         <label htmlFor="prompt" className="text-sm font-medium">
           Start with a prompt, or write freely
         </label>
@@ -86,7 +86,7 @@ export function JournalPage() {
           id="prompt"
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          className="mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+          className="border-border-strong bg-surface mt-1 w-full rounded-md border px-3 py-2 text-sm"
         >
           <option value="">Free writing (no prompt)</option>
           {JOURNAL_PROMPTS.map((p) => (
@@ -103,7 +103,7 @@ export function JournalPage() {
           onChange={(e) => setBody(e.target.value)}
           rows={5}
           placeholder="Write whatever's on your mind…"
-          className="focus:border-primary-500 focus:ring-primary-500 mt-3 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+          className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface mt-3 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1"
         />
         <button
           type="button"
@@ -123,12 +123,9 @@ export function JournalPage() {
 
       <section className="mt-8 space-y-4">
         {entries.map((e) => (
-          <article
-            key={e.id}
-            className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800"
-          >
+          <article key={e.id} className="border-border rounded-2xl border p-5">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-neutral-500">{formatDateTime(e.createdAt)}</span>
+              <span className="text-muted-foreground text-xs">{formatDateTime(e.createdAt)}</span>
               <label className="flex items-center gap-2 text-xs">
                 <input
                   type="checkbox"
@@ -143,9 +140,7 @@ export function JournalPage() {
                 {e.prompt}
               </p>
             )}
-            <p className="mt-1 text-sm whitespace-pre-wrap text-neutral-800 dark:text-neutral-200">
-              {e.body}
-            </p>
+            <p className="text-foreground mt-1 text-sm whitespace-pre-wrap">{e.body}</p>
           </article>
         ))}
       </section>

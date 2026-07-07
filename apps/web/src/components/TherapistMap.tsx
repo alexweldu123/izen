@@ -20,7 +20,7 @@ export function TherapistMap({
 
   const src = `https://www.google.com/maps/embed/v1/place?key=AIzaSyB4pLcVWRti2xVXT6ET39yxUc-7j3ggKtY&q=${encodeURIComponent(query)}`;
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800">
+    <div className="border-border mt-3 overflow-hidden rounded-2xl border">
       <iframe
         title={`Map of ${name}'s area (${query})`}
         src={src}

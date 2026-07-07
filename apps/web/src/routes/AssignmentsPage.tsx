@@ -39,7 +39,7 @@ export function AssignmentsPage() {
   }
 
   if (status !== 'authenticated' || list === null)
-    return <p className="text-neutral-500">Loading…</p>;
+    return <p className="text-muted-foreground">Loading…</p>;
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -57,7 +57,7 @@ export function AssignmentsPage() {
       <h1 className="mt-1 text-2xl font-bold tracking-tight">
         {isTherapist ? 'Work you’ve assigned' : 'Assigned to you'}
       </h1>
-      <p className="mt-1 text-sm text-neutral-500">
+      <p className="text-muted-foreground mt-1 text-sm">
         {isTherapist
           ? 'Track what each member has completed.'
           : 'Suggestions from your therapist. Complete them whenever you’re ready.'}
@@ -70,19 +70,16 @@ export function AssignmentsPage() {
       )}
 
       {list.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">
+        <p className="border-border-strong text-muted-foreground mt-8 rounded-lg border border-dashed p-8 text-center">
           Nothing here yet.
         </p>
       ) : (
         <ul className="mt-6 space-y-4">
           {list.map((a) => (
-            <li
-              key={a.id}
-              className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800"
-            >
+            <li key={a.id} className="border-border rounded-2xl border p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-muted-foreground text-xs">
                     {a.kind === 'EXERCISE' ? 'Exercise' : 'Journal prompt'} ·{' '}
                     {isTherapist ? `for ${a.counterpartName}` : `from ${a.counterpartName}`} ·{' '}
                     {formatDateTime(a.assignedAt)}
@@ -90,11 +87,7 @@ export function AssignmentsPage() {
                   <p className="mt-1 font-semibold">
                     {a.kind === 'EXERCISE' ? a.exercise?.title : a.prompt}
                   </p>
-                  {a.note && (
-                    <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-                      “{a.note}”
-                    </p>
-                  )}
+                  {a.note && <p className="text-muted-foreground mt-1 text-sm">“{a.note}”</p>}
                 </div>
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
@@ -128,7 +121,7 @@ export function AssignmentsPage() {
                   <button
                     type="button"
                     onClick={() => markDone(a.id)}
-                    className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                    className="border-border-strong hover:bg-muted rounded-full border px-4 py-2 text-sm font-medium transition"
                   >
                     Mark done
                   </button>

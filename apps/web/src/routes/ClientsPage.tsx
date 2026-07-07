@@ -26,11 +26,11 @@ export function ClientsPage() {
     if (status === 'authenticated') void load();
   }, [status, navigate, load]);
 
-  if (status !== 'authenticated') return <p className="text-neutral-500">Loading…</p>;
+  if (status !== 'authenticated') return <p className="text-muted-foreground">Loading…</p>;
   if (user?.role !== 'THERAPIST') {
-    return <p className="text-neutral-500">This area is for therapists.</p>;
+    return <p className="text-muted-foreground">This area is for therapists.</p>;
   }
-  if (clients === null) return <p className="text-neutral-500">Loading your clients…</p>;
+  if (clients === null) return <p className="text-muted-foreground">Loading your clients…</p>;
 
   return (
     <>
@@ -38,7 +38,7 @@ export function ClientsPage() {
         <title>Clients · izone</title>
       </Helmet>
       <h1 className="text-3xl font-bold tracking-tight">Your clients</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         Members who’ve chosen you, messaged you, or booked with you.
       </p>
 
@@ -52,7 +52,7 @@ export function ClientsPage() {
       )}
 
       {clients.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">
+        <p className="border-border-strong text-muted-foreground mt-8 rounded-lg border border-dashed p-8 text-center">
           No clients yet.
         </p>
       ) : (
@@ -61,12 +61,12 @@ export function ClientsPage() {
             <li key={c.memberId}>
               <Link
                 to={`/clients/${c.memberId}`}
-                className="hover:border-primary-300 flex h-full gap-4 rounded-2xl border border-neutral-200 bg-white p-5 transition hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900"
+                className="hover:border-primary-300 border-border bg-surface flex h-full gap-4 rounded-2xl border p-5 transition hover:shadow-md"
               >
                 <Avatar name={c.name} className="h-12 w-12" />
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{c.name}</p>
-                  <p className="text-sm text-neutral-500">
+                  <p className="text-muted-foreground text-sm">
                     {c.nextSessionAt
                       ? `Next session ${formatDateTime(c.nextSessionAt)}`
                       : 'No upcoming session'}
@@ -83,7 +83,7 @@ export function ClientsPage() {
                       </span>
                     )}
                     {c.sharedJournalCount > 0 && (
-                      <span className="rounded-full bg-neutral-100 px-2 py-0.5 font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                      <span className="bg-muted text-muted-foreground rounded-full px-2 py-0.5 font-medium">
                         {c.sharedJournalCount} shared entr{c.sharedJournalCount === 1 ? 'y' : 'ies'}
                       </span>
                     )}

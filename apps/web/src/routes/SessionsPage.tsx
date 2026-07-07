@@ -51,7 +51,7 @@ export function SessionsPage() {
   }
 
   if (status !== 'authenticated' || list === null) {
-    return <p className="text-neutral-500">Loading your sessions…</p>;
+    return <p className="text-muted-foreground">Loading your sessions…</p>;
   }
 
   const now = Date.now();
@@ -76,11 +76,11 @@ export function SessionsPage() {
         </p>
       )}
 
-      <h2 className="mt-8 text-sm font-semibold tracking-wide text-neutral-500 uppercase">
+      <h2 className="text-muted-foreground mt-8 text-sm font-semibold tracking-wide uppercase">
         Upcoming
       </h2>
       {upcoming.length === 0 ? (
-        <p className="mt-3 text-sm text-neutral-500">
+        <p className="text-muted-foreground mt-3 text-sm">
           No upcoming sessions.{' '}
           <Link to="/therapists" className="text-primary-700 dark:text-primary-400 underline">
             Find a therapist
@@ -99,10 +99,7 @@ export function SessionsPage() {
               details: 'Booked via izone.',
             };
             return (
-              <li
-                key={s.id}
-                className="rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900"
-              >
+              <li key={s.id} className="border-border bg-surface rounded-2xl border p-5">
                 <div className="flex gap-4">
                   <Avatar
                     name={s.therapist.name}
@@ -116,7 +113,7 @@ export function SessionsPage() {
                     >
                       {s.therapist.name}
                     </Link>
-                    <p className="text-sm text-neutral-700 dark:text-neutral-300">
+                    <p className="text-foreground text-sm">
                       {formatDateTime(s.startsAt, s.timezone)}
                     </p>
                     <p className="text-primary-700 dark:text-primary-400 mt-0.5 text-xs font-medium">
@@ -125,7 +122,7 @@ export function SessionsPage() {
                         : `In person${s.therapist.city ? ` · ${s.therapist.city}` : ''}`}
                     </p>
                     {s.reminders.filter((r) => r.status === 'SCHEDULED').length > 0 && (
-                      <p className="mt-1 text-xs text-neutral-500">
+                      <p className="text-muted-foreground mt-1 text-xs">
                         Reminders:{' '}
                         {s.reminders
                           .filter((r) => r.status === 'SCHEDULED')
@@ -144,7 +141,7 @@ export function SessionsPage() {
                 )}
 
                 {canceling ? (
-                  <div className="mt-4 rounded-lg border border-neutral-200 p-3 dark:border-neutral-800">
+                  <div className="border-border mt-4 rounded-lg border p-3">
                     <label htmlFor={`reason-${s.id}`} className="text-sm font-medium">
                       Cancel this session? (reason optional)
                     </label>
@@ -152,7 +149,7 @@ export function SessionsPage() {
                       id={`reason-${s.id}`}
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+                      className="border-border-strong bg-surface mt-1 w-full rounded-md border px-3 py-2 text-sm"
                     />
                     <div className="mt-2 flex gap-2">
                       <button
@@ -169,7 +166,7 @@ export function SessionsPage() {
                           setCancelingId(null);
                           setReason('');
                         }}
-                        className="rounded-full px-4 py-2 text-sm font-medium text-neutral-600 dark:text-neutral-300"
+                        className="text-muted-foreground rounded-full px-4 py-2 text-sm font-medium"
                       >
                         Keep session
                       </button>
@@ -179,14 +176,14 @@ export function SessionsPage() {
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Link
                       to={`/therapists/${s.therapist.slug}/book?reschedule=${s.id}`}
-                      className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      className="border-border-strong hover:bg-muted rounded-full border px-4 py-2 text-sm font-medium transition"
                     >
                       Reschedule
                     </Link>
                     <button
                       type="button"
                       onClick={() => setCancelingId(s.id)}
-                      className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50 dark:border-neutral-700 dark:text-red-400 dark:hover:bg-red-950/30"
+                      className="border-border-strong rounded-full border px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
                     >
                       Cancel
                     </button>
@@ -194,14 +191,14 @@ export function SessionsPage() {
                       href={googleCalendarUrl(cal)}
                       target="_blank"
                       rel="noreferrer"
-                      className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      className="border-border-strong hover:bg-muted rounded-full border px-4 py-2 text-sm font-medium transition"
                     >
                       Google Calendar
                     </a>
                     <a
                       href={icsDataUrl(cal)}
                       download="izone-session.ics"
-                      className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                      className="border-border-strong hover:bg-muted rounded-full border px-4 py-2 text-sm font-medium transition"
                     >
                       .ics
                     </a>
@@ -215,23 +212,23 @@ export function SessionsPage() {
 
       {past.length > 0 && (
         <>
-          <h2 className="mt-10 text-sm font-semibold tracking-wide text-neutral-500 uppercase">
+          <h2 className="text-muted-foreground mt-10 text-sm font-semibold tracking-wide uppercase">
             Past & cancelled
           </h2>
           <ul className="mt-3 space-y-3">
             {past.map((s) => (
               <li
                 key={s.id}
-                className="flex items-center justify-between rounded-xl border border-neutral-200 p-4 text-sm dark:border-neutral-800"
+                className="border-border flex items-center justify-between rounded-xl border p-4 text-sm"
               >
                 <div>
                   <span className="font-medium">{s.therapist.name}</span>
-                  <span className="text-neutral-500">
+                  <span className="text-muted-foreground">
                     {' '}
                     · {formatDateTime(s.startsAt, s.timezone)}
                   </span>
                 </div>
-                <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+                <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs font-medium">
                   {s.status.toLowerCase().replace(/_/g, ' ')}
                 </span>
               </li>

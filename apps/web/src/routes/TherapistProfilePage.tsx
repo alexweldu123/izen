@@ -63,8 +63,8 @@ export function TherapistProfilePage() {
             {therapist.name}
             {therapist.credentials ? `, ${therapist.credentials}` : ''}
           </h1>
-          <p className="text-neutral-600 dark:text-neutral-400">{therapist.title}</p>
-          <div className="mt-2 flex items-center gap-3 text-sm text-neutral-500">
+          <p className="text-muted-foreground">{therapist.title}</p>
+          <div className="text-muted-foreground mt-2 flex items-center gap-3 text-sm">
             <AcceptingBadge accepting={therapist.acceptingNewClients} />
             <span>{therapist.yearsExperience} yrs experience</span>
           </div>
@@ -72,7 +72,7 @@ export function TherapistProfilePage() {
       </header>
 
       {/* Intro video */}
-      <div className="mt-8 aspect-video w-full overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900">
+      <div className="border-border bg-muted mt-8 aspect-video w-full overflow-hidden rounded-2xl border">
         {therapist.introVideoUrl ? (
           <iframe
             src={therapist.introVideoUrl}
@@ -82,16 +82,14 @@ export function TherapistProfilePage() {
             allowFullScreen
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-sm text-neutral-500">
+          <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
             Intro video coming soon
           </div>
         )}
       </div>
 
       <Section title="About">
-        <p className="leading-relaxed whitespace-pre-line text-neutral-800 dark:text-neutral-200">
-          {therapist.bio}
-        </p>
+        <p className="text-foreground leading-relaxed whitespace-pre-line">{therapist.bio}</p>
       </Section>
 
       <Section title="Specialties">
@@ -104,12 +102,12 @@ export function TherapistProfilePage() {
 
       {therapist.languages.length > 0 && (
         <Section title="Languages">
-          <p className="text-neutral-700 dark:text-neutral-300">{therapist.languages.join(', ')}</p>
+          <p className="text-foreground">{therapist.languages.join(', ')}</p>
         </Section>
       )}
 
       <Section title="Location & sessions">
-        <p className="text-neutral-700 dark:text-neutral-300">
+        <p className="text-foreground">
           {therapist.city
             ? [therapist.city, therapist.region, therapist.country].filter(Boolean).join(', ')
             : 'Location not listed'}
@@ -129,7 +127,7 @@ export function TherapistProfilePage() {
         />
       </Section>
 
-      <div className="mt-10 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+      <div className="border-border mt-10 border-t pt-6">
         <ChooseAction therapist={therapist} />
       </div>
     </article>
@@ -139,7 +137,9 @@ export function TherapistProfilePage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-sm font-semibold tracking-wide text-neutral-500 uppercase">{title}</h2>
+      <h2 className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+        {title}
+      </h2>
       <div className="mt-2">{children}</div>
     </section>
   );
@@ -167,7 +167,7 @@ function ChooseAction({ therapist }: { therapist: TherapistDTO }) {
 
   if (!therapist.acceptingNewClients) {
     return (
-      <p className="text-sm text-neutral-500">
+      <p className="text-muted-foreground text-sm">
         {therapist.name.split(' ')[0]} isn't accepting new clients right now.{' '}
         <Link to="/therapists" className="text-primary-700 dark:text-primary-400 underline">
           Browse others
@@ -204,7 +204,7 @@ function ChooseAction({ therapist }: { therapist: TherapistDTO }) {
           <button
             type="button"
             onClick={message}
-            className="inline-flex items-center rounded-full border border-neutral-300 px-6 py-2.5 text-sm font-semibold transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+            className="border-border-strong hover:bg-muted inline-flex items-center rounded-full border px-6 py-2.5 text-sm font-semibold transition"
           >
             Message
           </button>
@@ -242,14 +242,14 @@ function ChooseAction({ therapist }: { therapist: TherapistDTO }) {
         </button>
         <Link
           to={`/therapists/${therapist.slug}/book`}
-          className="inline-flex items-center rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="border-border-strong hover:bg-muted inline-flex items-center rounded-full border px-6 py-3 text-sm font-semibold transition"
         >
           Book a session
         </Link>
         <button
           type="button"
           onClick={message}
-          className="inline-flex items-center rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="border-border-strong hover:bg-muted inline-flex items-center rounded-full border px-6 py-3 text-sm font-semibold transition"
         >
           Message
         </button>

@@ -69,7 +69,7 @@ function MatchRow({ m }: { m: AdminMatchDTO }) {
             <p className="flex items-center gap-2 font-medium">
               <span className="truncate">{m.member.name}</span>
               {!m.member.active && (
-                <span className="rounded-full bg-neutral-200 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-600 uppercase dark:bg-neutral-700 dark:text-neutral-300">
+                <span className="bg-muted text-muted-foreground rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase">
                   Inactive
                 </span>
               )}
@@ -210,7 +210,7 @@ export function AdminMatchesPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="text-muted-foreground bg-neutral-50 text-xs font-semibold tracking-wide uppercase dark:bg-neutral-900/50">
+              <tr className="text-muted-foreground bg-muted text-xs font-semibold tracking-wide uppercase">
                 <th className="px-4 py-3">Member</th>
                 <th className="px-4 py-3">Therapist</th>
                 <th className="px-4 py-3">Matched</th>

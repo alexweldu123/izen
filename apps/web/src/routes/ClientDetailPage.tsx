@@ -34,16 +34,16 @@ export function ClientDetailPage() {
     if (status === 'authenticated') void load();
   }, [status, navigate, load]);
 
-  if (status !== 'authenticated') return <p className="text-neutral-500">Loading…</p>;
+  if (status !== 'authenticated') return <p className="text-muted-foreground">Loading…</p>;
   if (user?.role !== 'THERAPIST')
-    return <p className="text-neutral-500">This area is for therapists.</p>;
+    return <p className="text-muted-foreground">This area is for therapists.</p>;
   if (error)
     return (
       <p role="alert" className="text-sm text-red-600 dark:text-red-400">
         {error}
       </p>
     );
-  if (!data) return <p className="text-neutral-500">Loading client…</p>;
+  if (!data) return <p className="text-muted-foreground">Loading client…</p>;
 
   return (
     <div className="max-w-3xl">
@@ -86,16 +86,16 @@ export function ClientDetailPage() {
       {/* Sessions */}
       <Section title="Sessions">
         {data.sessions.length === 0 ? (
-          <p className="text-sm text-neutral-500">No sessions yet.</p>
+          <p className="text-muted-foreground text-sm">No sessions yet.</p>
         ) : (
           <ul className="space-y-2">
             {data.sessions.map((s) => (
               <li
                 key={s.id}
-                className="flex items-center justify-between rounded-lg border border-neutral-200 p-3 text-sm dark:border-neutral-800"
+                className="border-border flex items-center justify-between rounded-lg border p-3 text-sm"
               >
                 <span>{formatDateTime(s.startsAt)}</span>
-                <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs font-medium">
                   {s.status.toLowerCase().replace(/_/g, ' ')}
                 </span>
               </li>
@@ -107,16 +107,13 @@ export function ClientDetailPage() {
       {/* Assignments */}
       <Section title="Assigned work">
         {data.assignments.length === 0 ? (
-          <p className="text-sm text-neutral-500">
+          <p className="text-muted-foreground text-sm">
             Nothing assigned yet. You can assign work from the message thread.
           </p>
         ) : (
           <ul className="space-y-2">
             {data.assignments.map((a) => (
-              <li
-                key={a.id}
-                className="rounded-lg border border-neutral-200 p-3 text-sm dark:border-neutral-800"
-              >
+              <li key={a.id} className="border-border rounded-lg border p-3 text-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-medium">
                     {a.kind === 'EXERCISE' ? a.exercise?.title : a.prompt}
@@ -131,7 +128,7 @@ export function ClientDetailPage() {
                     {a.status === 'COMPLETED' ? 'Completed' : 'To do'}
                   </span>
                 </div>
-                {a.note && <p className="mt-1 text-neutral-500">“{a.note}”</p>}
+                {a.note && <p className="text-muted-foreground mt-1">“{a.note}”</p>}
               </li>
             ))}
           </ul>
@@ -141,25 +138,20 @@ export function ClientDetailPage() {
       {/* Shared journals */}
       <Section title="Shared journal entries">
         {data.sharedJournals.length === 0 ? (
-          <p className="text-sm text-neutral-500">
+          <p className="text-muted-foreground text-sm">
             Nothing shared. Journal entries are private unless the member shares them.
           </p>
         ) : (
           <ul className="space-y-3">
             {data.sharedJournals.map((j) => (
-              <li
-                key={j.id}
-                className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
-              >
-                <p className="text-xs text-neutral-500">{formatDateTime(j.createdAt)}</p>
+              <li key={j.id} className="border-border rounded-lg border p-4">
+                <p className="text-muted-foreground text-xs">{formatDateTime(j.createdAt)}</p>
                 {j.prompt && (
                   <p className="text-primary-700 dark:text-primary-400 mt-1 text-sm italic">
                     {j.prompt}
                   </p>
                 )}
-                <p className="mt-1 text-sm whitespace-pre-wrap text-neutral-800 dark:text-neutral-200">
-                  {j.body}
-                </p>
+                <p className="text-foreground mt-1 text-sm whitespace-pre-wrap">{j.body}</p>
               </li>
             ))}
           </ul>
@@ -218,43 +210,43 @@ function ScheduleSessionForm({
   }
 
   return (
-    <div className="rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
-      <p className="text-sm text-neutral-500">
+    <div className="border-border rounded-2xl border p-5">
+      <p className="text-muted-foreground text-sm">
         Set the next appointment for this member. It becomes their next session right away. Times
         are in your time zone ({tz}).
       </p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="text-sm">
-          <span className="text-neutral-500">Date</span>
+          <span className="text-muted-foreground">Date</span>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="border-border-strong bg-surface mt-1 block w-full rounded-md border px-3 py-2 text-sm"
           />
         </label>
         <label className="text-sm">
-          <span className="text-neutral-500">Time</span>
+          <span className="text-muted-foreground">Time</span>
           <input
             type="time"
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="border-border-strong bg-surface mt-1 block w-full rounded-md border px-3 py-2 text-sm"
           />
         </label>
         <label className="text-sm">
-          <span className="text-neutral-500">Format</span>
+          <span className="text-muted-foreground">Format</span>
           <select
             value={format}
             onChange={(e) => setFormat(e.target.value as 'ONLINE' | 'IN_PERSON')}
-            className="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="border-border-strong bg-surface mt-1 block w-full rounded-md border px-3 py-2 text-sm"
           >
             <option value="ONLINE">Online</option>
             <option value="IN_PERSON">In person</option>
           </select>
         </label>
         <label className="text-sm">
-          <span className="text-neutral-500">Duration (min)</span>
+          <span className="text-muted-foreground">Duration (min)</span>
           <input
             type="number"
             min={15}
@@ -262,7 +254,7 @@ function ScheduleSessionForm({
             step={5}
             value={durationMin}
             onChange={(e) => setDurationMin(Number(e.target.value))}
-            className="mt-1 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="border-border-strong bg-surface mt-1 block w-full rounded-md border px-3 py-2 text-sm"
           />
         </label>
       </div>
@@ -271,7 +263,7 @@ function ScheduleSessionForm({
         onChange={(e) => setPrepNote(e.target.value)}
         rows={2}
         placeholder="Prep note for the member (optional)"
-        className="focus:border-primary-500 focus:ring-primary-500 mt-3 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+        className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface mt-3 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1"
       />
       {error && (
         <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
@@ -296,7 +288,9 @@ function ScheduleSessionForm({
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="text-sm font-semibold tracking-wide text-neutral-500 uppercase">{title}</h2>
+      <h2 className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+        {title}
+      </h2>
       <div className="mt-3">{children}</div>
     </section>
   );
@@ -304,8 +298,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 function BandCard({ label, band }: { label: string; band: SeverityBand | null }) {
   return (
-    <div className="rounded-xl border border-neutral-200 px-4 py-3 dark:border-neutral-800">
-      <p className="text-xs text-neutral-500">{label}</p>
+    <div className="border-border rounded-xl border px-4 py-3">
+      <p className="text-muted-foreground text-xs">{label}</p>
       <p className="text-primary-700 dark:text-primary-400 mt-0.5 font-semibold">
         {bandLabel(band)}
       </p>

@@ -48,7 +48,7 @@ export function OnboardingPage() {
   }, [status, navigate]);
 
   if (status !== 'authenticated') {
-    return <p className="text-neutral-500">Loading…</p>;
+    return <p className="text-muted-foreground">Loading…</p>;
   }
 
   async function submit(instrument: 'GAD7' | 'PHQ9', answers: number[]) {
@@ -192,17 +192,17 @@ function ScreeningStep({
       </h1>
 
       {/* Progress */}
-      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+      <div className="bg-muted mt-4 h-1.5 w-full overflow-hidden rounded-full">
         <div
           className="bg-primary-600 h-full transition-all"
           style={{ width: `${((index + 1) / total) * 100}%` }}
         />
       </div>
-      <p className="mt-2 text-sm text-neutral-500">
+      <p className="text-muted-foreground mt-2 text-sm">
         Question {index + 1} of {total}
       </p>
 
-      <div className="mt-6 rounded-xl border border-neutral-200 p-6 dark:border-neutral-800">
+      <div className="border-border mt-6 rounded-xl border p-6">
         <p className="text-lg font-medium">{item.text}</p>
         <fieldset className="mt-4 space-y-2">
           <legend className="sr-only">{item.text}</legend>
@@ -212,7 +212,7 @@ function ScreeningStep({
               className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition ${
                 current === opt.value
                   ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                  : 'border-neutral-200 hover:border-neutral-300 dark:border-neutral-800'
+                  : 'border-border hover:border-border-strong'
               }`}
             >
               <input
@@ -234,7 +234,7 @@ function ScreeningStep({
           type="button"
           onClick={() => setIndex((i) => Math.max(0, i - 1))}
           disabled={index === 0}
-          className="rounded-md px-4 py-2 text-sm font-medium text-neutral-600 disabled:opacity-40 dark:text-neutral-300"
+          className="text-muted-foreground rounded-md px-4 py-2 text-sm font-medium disabled:opacity-40"
         >
           Back
         </button>
@@ -292,32 +292,25 @@ function Results({
   return (
     <section>
       <h1 className="text-2xl font-bold tracking-tight">Your results</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         These are a snapshot, not a diagnosis. They help us point you in a helpful direction.
       </p>
       <div className="mt-6 space-y-4">
         {results.map((r) => (
-          <div
-            key={r.id}
-            className="rounded-xl border border-neutral-200 p-5 dark:border-neutral-800"
-          >
+          <div key={r.id} className="border-border rounded-xl border p-5">
             <div className="flex items-baseline justify-between">
               <h2 className="font-semibold">
                 {r.instrument === 'GAD7' ? 'Anxiety (GAD-7)' : 'Depression (PHQ-9)'}
               </h2>
-              <span className="text-sm text-neutral-500">
+              <span className="text-muted-foreground text-sm">
                 {r.totalScore} / {r.maxScore}
               </span>
             </div>
             <p className="text-primary-700 dark:text-primary-400 mt-1 text-sm font-medium">
               {bandLabel(r.severityBand)}
             </p>
-            <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-              {r.interpretation}
-            </p>
-            <p className="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-              {r.recommendedPath}
-            </p>
+            <p className="text-foreground mt-2 text-sm">{r.interpretation}</p>
+            <p className="text-foreground mt-2 text-sm">{r.recommendedPath}</p>
             {r.safetyAction.level !== 'NONE' && r.safetyAction.message && (
               <p className="mt-3 rounded-md bg-amber-50 p-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
                 {r.safetyAction.message}{' '}
@@ -405,7 +398,7 @@ function PreferencesStep({
   return (
     <section>
       <h1 className="text-2xl font-bold tracking-tight">What would you like to work on?</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         This helps us match you with the right support. You can change it any time.
       </p>
 
@@ -431,7 +424,7 @@ function PreferencesStep({
               className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${
                 gender === g
                   ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                  : 'border-neutral-200 dark:border-neutral-800'
+                  : 'border-border'
               }`}
             >
               <input
@@ -449,7 +442,7 @@ function PreferencesStep({
 
       <fieldset className="mt-6">
         <legend className="text-sm font-medium">Your location</legend>
-        <p className="text-xs text-neutral-500">
+        <p className="text-muted-foreground text-xs">
           Helps us match therapists in your area (and licensed where you live).
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
@@ -457,13 +450,13 @@ function PreferencesStep({
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="City"
-            className="flex-1 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="border-border-strong bg-surface flex-1 rounded-md border px-3 py-2 text-sm"
           />
           <input
             value={region}
             onChange={(e) => setRegion(e.target.value)}
             placeholder="State / region"
-            className="w-40 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+            className="border-border-strong bg-surface w-40 rounded-md border px-3 py-2 text-sm"
           />
         </div>
         <button
@@ -505,7 +498,7 @@ function PreferencesStep({
               className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${
                 sessionFormat === value
                   ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                  : 'border-neutral-200 dark:border-neutral-800'
+                  : 'border-border'
               }`}
             >
               <input
@@ -530,7 +523,7 @@ function PreferencesStep({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={3}
-          className="focus:border-primary-500 focus:ring-primary-500 mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+          className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface mt-1 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1"
         />
       </div>
 
@@ -577,7 +570,7 @@ function CheckGroup({
             className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${
               selected.includes(opt)
                 ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                : 'border-neutral-200 dark:border-neutral-800'
+                : 'border-border'
             }`}
           >
             <input
@@ -598,7 +591,7 @@ function Done() {
   return (
     <section className="text-center">
       <h1 className="text-3xl font-bold tracking-tight">You're all set</h1>
-      <p className="mx-auto mt-3 max-w-md text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mx-auto mt-3 max-w-md">
         Thanks for completing your check-in. Based on your responses and goals, we've put together a
         few therapists who could be a good fit.
       </p>
@@ -611,7 +604,7 @@ function Done() {
         </Link>
         <Link
           to="/safety"
-          className="rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="border-border-strong hover:bg-muted rounded-full border px-6 py-3 text-sm font-semibold transition"
         >
           Crisis resources
         </Link>

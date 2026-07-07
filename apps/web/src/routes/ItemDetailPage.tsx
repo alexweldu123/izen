@@ -56,7 +56,7 @@ export function ItemDetailPage() {
 
       <article className="mt-6">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{item.title}</h1>
-        <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-400">{item.summary}</p>
+        <p className="text-muted-foreground mt-3 text-lg">{item.summary}</p>
 
         {item.coverImage?.url && (
           <img
@@ -68,9 +68,7 @@ export function ItemDetailPage() {
           />
         )}
 
-        <div className="mt-8 leading-relaxed whitespace-pre-line text-neutral-800 dark:text-neutral-200">
-          {item.body}
-        </div>
+        <div className="text-foreground mt-8 leading-relaxed whitespace-pre-line">{item.body}</div>
       </article>
     </>
   );

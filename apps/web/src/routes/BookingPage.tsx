@@ -121,7 +121,7 @@ export function BookingPage() {
   }
 
   if (status !== 'authenticated' || loading) {
-    return <p className="text-neutral-500">Loading availability…</p>;
+    return <p className="text-muted-foreground">Loading availability…</p>;
   }
 
   if (booked) return <BookedConfirmation session={booked} tz={tz} />;
@@ -141,7 +141,7 @@ export function BookingPage() {
             <h1 className="text-2xl font-bold tracking-tight">
               {rescheduleId ? 'Reschedule with' : 'Book a session with'} {therapist.name}
             </h1>
-            <p className="text-sm text-neutral-500">Times shown in your time zone ({tz})</p>
+            <p className="text-muted-foreground text-sm">Times shown in your time zone ({tz})</p>
           </div>
         </header>
       )}
@@ -156,7 +156,7 @@ export function BookingPage() {
       )}
 
       {!data || data.days.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">
+        <p className="border-border-strong text-muted-foreground mt-8 rounded-lg border border-dashed p-8 text-center">
           No open times in the next two weeks. Please check back soon.
         </p>
       ) : (
@@ -185,11 +185,11 @@ export function BookingPage() {
               />
 
               <div>
-                <h2 className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+                <h2 className="text-foreground text-sm font-semibold">
                   {selectedDate ? formatDayHeading(selectedDate) : 'Pick a date'}
                 </h2>
                 {selectedDate && slots.length === 0 ? (
-                  <p className="mt-3 text-sm text-neutral-500">No open times on this day.</p>
+                  <p className="text-muted-foreground mt-3 text-sm">No open times on this day.</p>
                 ) : (
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     {slots.map((slot) => (
@@ -200,7 +200,7 @@ export function BookingPage() {
                         className={`rounded-lg border px-2 py-2 text-sm font-medium transition ${
                           selected?.id === slot.id
                             ? 'border-primary-600 bg-primary-600 text-white'
-                            : 'hover:border-primary-400 border-neutral-300 dark:border-neutral-700'
+                            : 'hover:border-primary-400 border-border-strong'
                         }`}
                       >
                         {formatTime(slot.startsAt, tz)}
@@ -215,9 +215,9 @@ export function BookingPage() {
       )}
 
       {selected && (
-        <div className="border-primary-200 dark:border-primary-900/50 sticky bottom-4 mt-8 rounded-2xl border bg-white p-5 shadow-lg dark:bg-neutral-900">
+        <div className="border-primary-200 dark:border-primary-900/50 bg-surface sticky bottom-4 mt-8 rounded-2xl border p-5 shadow-lg">
           <p className="font-semibold">{formatDateTime(selected.startsAt, tz)}</p>
-          <p className="text-sm text-neutral-500">{selected.durationMin}-minute session</p>
+          <p className="text-muted-foreground text-sm">{selected.durationMin}-minute session</p>
           {!rescheduleId && data && data.therapist.sessionFormats.length > 0 && (
             <div className="mt-3">
               <span className="text-sm font-medium">Session format</span>
@@ -228,7 +228,7 @@ export function BookingPage() {
                     className={`cursor-pointer rounded-full border px-4 py-1.5 text-sm ${
                       format === f
                         ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                        : 'border-neutral-200 dark:border-neutral-800'
+                        : 'border-border'
                     }`}
                   >
                     <input
@@ -244,7 +244,7 @@ export function BookingPage() {
               </div>
               {format === 'IN_PERSON' && data.therapist.city && (
                 <>
-                  <p className="mt-1 text-xs text-neutral-500">
+                  <p className="text-muted-foreground mt-1 text-xs">
                     In person in {data.therapist.city}
                     {data.therapist.region ? `, ${data.therapist.region}` : ''}
                   </p>
@@ -269,7 +269,7 @@ export function BookingPage() {
                 rows={2}
                 value={prepNote}
                 onChange={(e) => setPrepNote(e.target.value)}
-                className="focus:border-primary-500 focus:ring-primary-500 mt-1 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+                className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface mt-1 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1"
               />
             </div>
           )}
@@ -285,7 +285,7 @@ export function BookingPage() {
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className="rounded-full px-4 py-2.5 text-sm font-medium text-neutral-600 dark:text-neutral-300"
+              className="text-muted-foreground rounded-full px-4 py-2.5 text-sm font-medium"
             >
               Clear
             </button>
@@ -344,14 +344,14 @@ function Calendar({
   ];
 
   return (
-    <div className="rounded-2xl border border-neutral-200 p-4 dark:border-neutral-800">
+    <div className="border-border rounded-2xl border p-4">
       <div className="flex items-center justify-between">
         <button
           type="button"
           onClick={onPrev}
           disabled={!canPrev}
           aria-label="Previous month"
-          className="rounded-md p-1.5 text-neutral-500 transition hover:bg-neutral-100 disabled:opacity-30 dark:hover:bg-neutral-800"
+          className="text-muted-foreground hover:bg-muted rounded-md p-1.5 transition disabled:opacity-30"
         >
           <Chevron dir="left" />
         </button>
@@ -361,13 +361,13 @@ function Calendar({
           onClick={onNext}
           disabled={!canNext}
           aria-label="Next month"
-          className="rounded-md p-1.5 text-neutral-500 transition hover:bg-neutral-100 disabled:opacity-30 dark:hover:bg-neutral-800"
+          className="text-muted-foreground hover:bg-muted rounded-md p-1.5 transition disabled:opacity-30"
         >
           <Chevron dir="right" />
         </button>
       </div>
 
-      <div className="mt-3 grid grid-cols-7 gap-1 text-center text-xs text-neutral-400">
+      <div className="text-muted-foreground mt-3 grid grid-cols-7 gap-1 text-center text-xs">
         {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((w) => (
           <div key={w} className="py-1">
             {w}
@@ -391,8 +391,8 @@ function Calendar({
                 isSelected
                   ? 'bg-primary-600 font-semibold text-white'
                   : available
-                    ? 'hover:bg-primary-50 dark:hover:bg-primary-950/40 font-medium text-neutral-800 dark:text-neutral-100'
-                    : 'text-neutral-300 dark:text-neutral-700'
+                    ? 'hover:bg-primary-50 dark:hover:bg-primary-950/40 text-foreground font-medium'
+                    : 'text-muted-foreground/40'
               }`}
             >
               {d}
@@ -420,7 +420,7 @@ function BookedConfirmation({ session, tz }: { session: SessionDTO; tz: string }
         <title>Session booked · izone</title>
       </Helmet>
       <h1 className="text-3xl font-bold tracking-tight">You're booked</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         Your session with <span className="font-semibold">{session.therapist.name}</span> is
         confirmed for
       </p>
@@ -428,12 +428,12 @@ function BookedConfirmation({ session, tz }: { session: SessionDTO; tz: string }
         {formatDateTime(session.startsAt, tz)}
       </p>
 
-      <p className="bg-primary-50 dark:bg-primary-950/30 mx-auto mt-4 max-w-md rounded-lg p-4 text-sm text-neutral-700 dark:text-neutral-300">
+      <p className="bg-primary-50 dark:bg-primary-950/30 text-foreground mx-auto mt-4 max-w-md rounded-lg p-4 text-sm">
         {session.prepPrompt}
       </p>
 
       {session.reminders.length > 0 && (
-        <p className="mt-4 text-sm text-neutral-500">
+        <p className="text-muted-foreground mt-4 text-sm">
           We'll remind you {session.reminders.map((r) => r.channel.toLowerCase()).join(' and ')}{' '}
           before your session.
         </p>
@@ -444,14 +444,14 @@ function BookedConfirmation({ session, tz }: { session: SessionDTO; tz: string }
           href={googleCalendarUrl(calEvent)}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-semibold transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="border-border-strong hover:bg-muted rounded-full border px-5 py-2.5 text-sm font-semibold transition"
         >
           Add to Google Calendar
         </a>
         <a
           href={icsDataUrl(calEvent)}
           download="izone-session.ics"
-          className="rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-semibold transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="border-border-strong hover:bg-muted rounded-full border px-5 py-2.5 text-sm font-semibold transition"
         >
           Download .ics
         </a>

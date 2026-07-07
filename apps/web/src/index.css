@@ -117,21 +117,22 @@
 
 .dark {
   color-scheme: dark;
-  /* Dark — layered elevation (deep base → lifted surfaces). A deep desaturated
-     navy rather than pure black: reduces halation for sensitive users while
-     reading as a modern, dimensional dark theme. Tiers are distinct so
-     surface/muted no longer collide (fixes invisible hovers). */
-  --ds-bg: #0a0f1c; /* deep base */
-  --ds-surface: #151e33; /* elevation 1 · cards (1.15:1 over bg) */
-  --ds-muted: #26334f; /* elevation 2 · fills & hover (1.32:1 over surface) */
-  --ds-fg: #f1f5f9; /* slate-100 · 15.15:1 on surface (AAA) */
-  --ds-muted-fg: #9aa8c2; /* 6.92:1 on surface (AAA) */
-  --ds-border: #33456a; /* visible divider · 1.74:1 on surface */
-  --ds-border-strong: #64748b; /* slate-500 · inputs/controls ≥3:1 every tier */
-  --ds-ring: #2dd4bf; /* teal-400 · 8.92:1 on surface */
+  /* Dark — layered elevation (deep base → lifted surfaces). Neutrals are
+     teal-tinted (hue ≈197°) rather than blue-navy so the brand teal sits on a
+     harmonious undertone instead of clashing with it. Deep, not pure black:
+     reduces halation for sensitive users. Borders are calmer than before while
+     every documented contrast pair holds or improves (see DESIGN_SYSTEM.md). */
+  --ds-bg: #0a1114; /* deep base */
+  --ds-surface: #121c22; /* elevation 1 · cards (1.10:1 over bg) */
+  --ds-muted: #1f303a; /* elevation 2 · fills & hover (1.27:1 over surface) */
+  --ds-fg: #eef4f4; /* 15.54:1 on surface (AAA) */
+  --ds-muted-fg: #9db3bc; /* 7.91:1 on surface (AAA) */
+  --ds-border: #294049; /* visible divider · 1.58:1 on surface */
+  --ds-border-strong: #647e8b; /* inputs/controls ≥3:1 on every tier */
+  --ds-ring: #2dd4bf; /* teal-400 · 9.29:1 on surface */
 
   --ds-action: #2dd4bf; /* teal-400 · filled with DARK text */
-  --ds-on-action: #04131c; /* 10.12:1 on teal-400 (AAA) */
+  --ds-on-action: #041a18; /* 9.67:1 on teal-400 (AAA) */
   --ds-destructive: #dc2626; /* red-600 · 4.83:1 w/ white (AA) */
   --ds-on-destructive: #ffffff;
   --ds-success: #15803d; /* green-700 · 5.02:1 w/ white (AA) */

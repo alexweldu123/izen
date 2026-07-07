@@ -44,18 +44,20 @@ Dark mode is a **layered elevation ramp**, not a single flat grey: a deep
 desaturated base with progressively lighter surfaces. This gives modern depth
 _and_ keeps `surface` ≠ `muted` so hover/fill states stay visible (an earlier
 version collapsed both to slate-800, making surface-on-muted hovers invisible).
+Dark neutrals are **teal-tinted (hue ≈197°)** — an earlier blue-navy ramp made
+the brand teal sit on a clashing undertone; the current ramp harmonizes with it.
 
 | Token (utility)                  | Light                 | Dark                  | Use for                                    |
 | -------------------------------- | --------------------- | --------------------- | ------------------------------------------ |
-| `background`                     | `#f8fafc`             | `#0a0f1c`             | App canvas (deep base)                     |
-| `surface`                        | `#ffffff`             | `#151e33`             | Cards, sheets, modals (elevation 1)        |
-| `foreground`                     | `#0f172a`             | `#f1f5f9`             | Primary text                               |
-| `muted` (fill)                   | `#f1f5f9`             | `#26334f`             | Subtle fills, **hover rows** (elevation 2) |
-| `muted-foreground`               | `#475569`             | `#9aa8c2`             | Secondary/help text                        |
-| `border`                         | `#e2e8f0`             | `#33456a`             | Dividers, card edges (decorative)          |
-| `border-strong`                  | `#64748b`             | `#64748b`             | Inputs & controls (meets 3:1)              |
+| `background`                     | `#f8fafc`             | `#0a1114`             | App canvas (deep base)                     |
+| `surface`                        | `#ffffff`             | `#121c22`             | Cards, sheets, modals (elevation 1)        |
+| `foreground`                     | `#0f172a`             | `#eef4f4`             | Primary text                               |
+| `muted` (fill)                   | `#f1f5f9`             | `#1f303a`             | Subtle fills, **hover rows** (elevation 2) |
+| `muted-foreground`               | `#475569`             | `#9db3bc`             | Secondary/help text                        |
+| `border`                         | `#e2e8f0`             | `#294049`             | Dividers, card edges (decorative)          |
+| `border-strong`                  | `#64748b`             | `#647e8b`             | Inputs & controls (meets 3:1)              |
 | `ring`                           | `#0f766e`             | `#2dd4bf`             | Focus outline                              |
-| `action` / `on-action`           | `#0f766e` / `#fff`    | `#2dd4bf` / `#04131c` | **Primary interactive** (buttons, links)   |
+| `action` / `on-action`           | `#0f766e` / `#fff`    | `#2dd4bf` / `#041a18` | **Primary interactive** (buttons, links)   |
 | `destructive` / `on-destructive` | `#dc2626` / `#fff`    | `#dc2626` / `#fff`    | Delete, crisis-danger                      |
 | `success` / `on-success`         | `#15803d` / `#fff`    | same                  | Confirmations                              |
 | `warning` / `on-warning`         | `#fbbf24` / `#0f172a` | same                  | Caution chips (**dark text only**)         |
@@ -83,18 +85,19 @@ version collapsed both to slate-800, making surface-on-muted hovers invisible).
 | Pair                                     | Ratio          | Level    |
 | ---------------------------------------- | -------------- | -------- |
 | Body text on background (light)          | 17.06:1        | AAA      |
-| Body text on surface (dark)              | 15.15:1        | AAA      |
+| Body text on surface (dark)              | 15.54:1        | AAA      |
 | `muted-foreground` on bg (light)         | 7.24:1         | AAA      |
-| `muted-foreground` on surface (dark)     | 6.92:1         | AAA      |
+| `muted-foreground` on surface (dark)     | 7.91:1         | AAA      |
 | White on `action` teal-700 (light)       | 5.47:1         | AA       |
-| `on-action` on `action` teal-400 (dark)  | 10.12:1        | AAA      |
+| `on-action` on `action` teal-400 (dark)  | 9.67:1         | AAA      |
 | `action` link teal-700 on white (light)  | 5.47:1         | AA       |
-| `action` link teal-400 on surface (dark) | 8.92:1         | AAA      |
+| `action` link teal-400 on surface (dark) | 9.29:1         | AAA      |
 | White on `destructive` red-600           | 4.83:1         | AA       |
 | White on `success` green-700             | 5.02:1         | AA       |
 | slate-900 on `warning` amber-400         | 10.69:1        | AAA      |
-| `border-strong` on bg (light / dark)     | 3.6:1 / 3.75:1 | UI 3:1 ✓ |
-| `ring` teal-400 on bg (dark)             | 9.59:1         | UI 3:1 ✓ |
+| `border-strong` on bg (light / dark)     | 3.6:1 / 4.44:1 | UI 3:1 ✓ |
+| `border-strong` on muted (dark)          | 3.18:1         | UI 3:1 ✓ |
+| `ring` teal-400 on bg (dark)             | 10.23:1        | UI 3:1 ✓ |
 
 ### ⛔ Banned combinations (they fail and look fine in dev)
 

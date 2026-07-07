@@ -27,7 +27,7 @@ export function MessagesPage() {
   }, [status, navigate, load]);
 
   if (status !== 'authenticated' || list === null) {
-    return <p className="text-neutral-500">Loading your messages…</p>;
+    return <p className="text-muted-foreground">Loading your messages…</p>;
   }
 
   return (
@@ -47,11 +47,11 @@ export function MessagesPage() {
       )}
 
       {list.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">
+        <p className="border-border-strong text-muted-foreground mt-8 rounded-lg border border-dashed p-8 text-center">
           No conversations yet. Open a therapist's profile and choose “Message” to start one.
         </p>
       ) : (
-        <ul className="mt-6 divide-y divide-neutral-200 dark:divide-neutral-800">
+        <ul className="divide-border mt-6 divide-y">
           {list.map((c) => (
             <li key={c.id}>
               <Link
@@ -67,12 +67,12 @@ export function MessagesPage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-semibold">{c.counterpartName}</span>
                     {c.lastMessageAt && (
-                      <span className="shrink-0 text-xs text-neutral-500">
+                      <span className="text-muted-foreground shrink-0 text-xs">
                         {formatDateTime(c.lastMessageAt)}
                       </span>
                     )}
                   </div>
-                  <p className="truncate text-sm text-neutral-500">
+                  <p className="text-muted-foreground truncate text-sm">
                     {c.lastMessageAt ? 'Tap to open the conversation' : 'No messages yet'}
                   </p>
                 </div>

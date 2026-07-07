@@ -29,26 +29,23 @@ export function CrisisResources() {
 
   if (error) {
     return (
-      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground text-sm">
         If you are in immediate danger, contact your local emergency services right now.
       </p>
     );
   }
 
   if (!data) {
-    return <p className="text-sm text-neutral-500">Loading resources…</p>;
+    return <p className="text-muted-foreground text-sm">Loading resources…</p>;
   }
 
   return (
     <div>
       <ul className="space-y-4">
         {data.resources.map((r) => (
-          <li
-            key={r.name}
-            className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800"
-          >
+          <li key={r.name} className="border-border rounded-lg border p-4">
             <h3 className="font-semibold">{r.name}</h3>
-            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{r.description}</p>
+            <p className="text-muted-foreground mt-1 text-sm">{r.description}</p>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium">
               {r.phone && (
                 <a
@@ -69,12 +66,12 @@ export function CrisisResources() {
                   Website
                 </a>
               )}
-              <span className="text-neutral-500">{r.availability}</span>
+              <span className="text-muted-foreground">{r.availability}</span>
             </div>
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-xs text-neutral-500">{data.disclaimer}</p>
+      <p className="text-muted-foreground mt-4 text-xs">{data.disclaimer}</p>
     </div>
   );
 }

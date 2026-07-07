@@ -59,7 +59,7 @@ export function MoodPage() {
     }
   }
 
-  if (status !== 'authenticated') return <p className="text-neutral-500">Loading…</p>;
+  if (status !== 'authenticated') return <p className="text-muted-foreground">Loading…</p>;
 
   return (
     <div className="max-w-xl">
@@ -70,7 +70,7 @@ export function MoodPage() {
         ← Tools
       </Link>
       <h1 className="mt-1 text-2xl font-bold tracking-tight">How are you feeling right now?</h1>
-      <p className="mt-1 text-sm text-neutral-500">Takes about 15 seconds. Just for you.</p>
+      <p className="text-muted-foreground mt-1 text-sm">Takes about 15 seconds. Just for you.</p>
 
       <div className="mt-6 flex justify-between gap-2">
         {MOODS.map((m) => (
@@ -84,11 +84,11 @@ export function MoodPage() {
             className={`flex flex-1 flex-col items-center gap-1 rounded-xl border p-3 transition ${
               mood === m.value
                 ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                : 'border-neutral-200 hover:border-neutral-300 dark:border-neutral-800'
+                : 'border-border hover:border-border-strong'
             }`}
           >
             <span className="text-2xl">{m.emoji}</span>
-            <span className="text-xs text-neutral-600 dark:text-neutral-400">{m.label}</span>
+            <span className="text-muted-foreground text-xs">{m.label}</span>
           </button>
         ))}
       </div>
@@ -103,7 +103,7 @@ export function MoodPage() {
                 className={`cursor-pointer rounded-full border px-3 py-1 text-sm ${
                   factors.includes(f)
                     ? 'border-primary-500 bg-primary-50 dark:bg-primary-950/40'
-                    : 'border-neutral-200 dark:border-neutral-800'
+                    : 'border-border'
                 }`}
               >
                 <input
@@ -123,7 +123,7 @@ export function MoodPage() {
             onChange={(e) => setNote(e.target.value)}
             rows={2}
             placeholder="Add a note (optional)"
-            className="focus:border-primary-500 focus:ring-primary-500 mt-3 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:ring-1 dark:border-neutral-700 dark:bg-neutral-900"
+            className="focus:border-primary-500 focus:ring-primary-500 border-border-strong bg-surface mt-3 w-full rounded-md border px-3 py-2 text-sm outline-none focus:ring-1"
           />
           <button
             type="button"
@@ -149,24 +149,24 @@ export function MoodPage() {
 
       {recent.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-sm font-semibold tracking-wide text-neutral-500 uppercase">
+          <h2 className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
             Recent check-ins
           </h2>
           <ul className="mt-3 space-y-2">
             {recent.slice(0, 14).map((c) => (
               <li
                 key={c.id}
-                className="flex items-center gap-3 rounded-lg border border-neutral-200 p-3 text-sm dark:border-neutral-800"
+                className="border-border flex items-center gap-3 rounded-lg border p-3 text-sm"
               >
                 <span className="text-xl">
                   {MOODS.find((m) => m.value === c.mood)?.emoji ?? '•'}
                 </span>
                 <div className="flex-1">
-                  <span className="text-neutral-500">{formatDateTime(c.createdAt)}</span>
+                  <span className="text-muted-foreground">{formatDateTime(c.createdAt)}</span>
                   {c.factors.length > 0 && (
-                    <span className="text-neutral-400"> · {c.factors.join(', ')}</span>
+                    <span className="text-muted-foreground"> · {c.factors.join(', ')}</span>
                   )}
-                  {c.note && <p className="text-neutral-700 dark:text-neutral-300">{c.note}</p>}
+                  {c.note && <p className="text-foreground">{c.note}</p>}
                 </div>
               </li>
             ))}

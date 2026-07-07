@@ -24,7 +24,7 @@ export function AcceptingBadge({ accepting }: { accepting: boolean }) {
       Accepting new clients
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
+    <span className="bg-muted text-muted-foreground inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
       Waitlist
     </span>
   );
@@ -66,9 +66,9 @@ export function TherapistCard({
               {nameText}
             </span>
           )}
-          <p className="truncate text-sm text-neutral-500">{therapist.title}</p>
+          <p className="text-muted-foreground truncate text-sm">{therapist.title}</p>
           {(therapist.city || therapist.sessionFormats.length > 0) && (
-            <p className="mt-0.5 text-xs text-neutral-500">
+            <p className="text-muted-foreground mt-0.5 text-xs">
               {therapist.city
                 ? `${therapist.city}${therapist.region ? `, ${therapist.region}` : ''}`
                 : ''}
@@ -85,12 +85,10 @@ export function TherapistCard({
       </div>
 
       <SpecialtyChips items={therapist.specialties} />
-      <p className="mt-3 line-clamp-3 text-sm text-neutral-600 dark:text-neutral-400">
-        {therapist.bio}
-      </p>
+      <p className="text-muted-foreground mt-3 line-clamp-3 text-sm">{therapist.bio}</p>
 
       {reasons && reasons.length > 0 && (
-        <ul className="mt-3 space-y-1 border-t border-neutral-100 pt-3 text-sm text-neutral-700 dark:border-neutral-800 dark:text-neutral-300">
+        <ul className="border-border text-foreground mt-3 space-y-1 border-t pt-3 text-sm">
           {reasons.map((r) => (
             <li key={r} className="flex items-start gap-2">
               <span aria-hidden="true" className="text-primary-600 dark:text-primary-400 mt-0.5">
@@ -106,8 +104,7 @@ export function TherapistCard({
     </>
   );
 
-  const baseClass =
-    'flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900';
+  const baseClass = 'flex h-full flex-col rounded-2xl border border-border bg-surface p-5';
 
   if (!action) {
     return (

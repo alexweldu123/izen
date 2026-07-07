@@ -16,7 +16,7 @@ export async function therapistsLoader({ request }: LoaderFunctionArgs) {
 type TherapistsLoaderData = Awaited<ReturnType<typeof therapistsLoader>>;
 
 const selectClass =
-  'rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-neutral-700 dark:bg-neutral-900';
+  'rounded-md border border-border-strong bg-surface px-3 py-2 text-sm outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500';
 
 export function TherapistsPage() {
   const { items, pagination } = useLoaderData() as TherapistsLoaderData;
@@ -41,7 +41,7 @@ export function TherapistsPage() {
       </Helmet>
 
       <h1 className="text-3xl font-bold tracking-tight">Find a therapist</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         Browse our network, or{' '}
         <a href="/matches" className="text-primary-700 dark:text-primary-400 underline">
           see your personalized matches
@@ -106,12 +106,12 @@ export function TherapistsPage() {
         </form>
       </div>
 
-      <p className="mt-4 text-sm text-neutral-500">
+      <p className="text-muted-foreground mt-4 text-sm">
         {pagination.total} therapist{pagination.total === 1 ? '' : 's'}
       </p>
 
       {items.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">
+        <p className="border-border-strong text-muted-foreground mt-8 rounded-lg border border-dashed p-8 text-center">
           No therapists match those filters. Try widening your search.
         </p>
       ) : (

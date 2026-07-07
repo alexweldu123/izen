@@ -16,7 +16,7 @@ export function RoleRoute({ allow, children }: { allow: UserRole[]; children: Re
     else if (status === 'authenticated' && !allowed) navigate('/', { replace: true });
   }, [status, allowed, navigate]);
 
-  if (status !== 'authenticated') return <p className="text-neutral-500">Loading…</p>;
+  if (status !== 'authenticated') return <p className="text-muted-foreground">Loading…</p>;
   if (!allowed) return null; // redirecting
   return <>{children}</>;
 }

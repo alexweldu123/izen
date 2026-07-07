@@ -59,7 +59,7 @@ export function MatchesPage() {
   }
 
   if (status !== 'authenticated' || loading) {
-    return <p className="text-neutral-500">Loading your matches…</p>;
+    return <p className="text-muted-foreground">Loading your matches…</p>;
   }
 
   return (
@@ -73,12 +73,12 @@ export function MatchesPage() {
         <button
           type="button"
           onClick={load}
-          className="rounded-full border border-neutral-300 px-4 py-2 text-sm font-medium transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="border-border-strong hover:bg-muted rounded-full border px-4 py-2 text-sm font-medium transition"
         >
           Re-match
         </button>
       </div>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         Ranked for you from your check-in and goals. You can choose or change your therapist any
         time.
       </p>
@@ -120,7 +120,7 @@ export function MatchesPage() {
       )}
 
       {data && data.matches.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-neutral-300 p-8 text-center text-neutral-500 dark:border-neutral-700">
+        <p className="border-border-strong text-muted-foreground mt-8 rounded-lg border border-dashed p-8 text-center">
           No therapists are accepting new clients right now. Please check back soon.
         </p>
       ) : (

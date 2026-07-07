@@ -104,9 +104,9 @@ export function AvailabilityPage() {
   }
 
   if (status !== 'authenticated' || slots === null)
-    return <p className="text-neutral-500">Loading…</p>;
+    return <p className="text-muted-foreground">Loading…</p>;
   if (user?.role !== 'THERAPIST')
-    return <p className="text-neutral-500">This area is for therapists.</p>;
+    return <p className="text-muted-foreground">This area is for therapists.</p>;
 
   return (
     <div className="max-w-3xl">
@@ -114,7 +114,7 @@ export function AvailabilityPage() {
         <title>Availability · izone</title>
       </Helmet>
       <h1 className="text-3xl font-bold tracking-tight">Availability</h1>
-      <p className="mt-2 text-neutral-600 dark:text-neutral-400">
+      <p className="text-muted-foreground mt-2">
         Add the times you’re open. Members see these when booking. Times are in your time zone ({tz}
         ).
       </p>
@@ -129,7 +129,7 @@ export function AvailabilityPage() {
       )}
 
       {/* Add form */}
-      <div className="mt-6 rounded-2xl border border-neutral-200 p-5 dark:border-neutral-800">
+      <div className="border-border mt-6 rounded-2xl border p-5">
         <div className="flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="date" className="block text-sm font-medium">
@@ -141,7 +141,7 @@ export function AvailabilityPage() {
               value={date}
               min={todayKey(tz)}
               onChange={(e) => setDate(e.target.value)}
-              className="mt-1 rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900"
+              className="border-border-strong bg-surface mt-1 rounded-md border px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -157,7 +157,7 @@ export function AvailabilityPage() {
                 className={`rounded-full border px-3 py-1.5 text-sm transition ${
                   on
                     ? 'border-primary-500 bg-primary-50 text-primary-800 dark:bg-primary-950/40 dark:text-primary-200'
-                    : 'hover:border-primary-300 border-neutral-200 dark:border-neutral-800'
+                    : 'hover:border-primary-300 border-border'
                 }`}
               >
                 {label12(t)}
@@ -176,30 +176,28 @@ export function AvailabilityPage() {
               ? 'Adding…'
               : `Add ${times.length || ''} slot${times.length === 1 ? '' : 's'}`.trim()}
           </button>
-          {notice && <span className="text-sm text-neutral-500">{notice}</span>}
+          {notice && <span className="text-muted-foreground text-sm">{notice}</span>}
         </div>
       </div>
 
       {/* Existing slots */}
-      <h2 className="mt-8 text-sm font-semibold tracking-wide text-neutral-500 uppercase">
+      <h2 className="text-muted-foreground mt-8 text-sm font-semibold tracking-wide uppercase">
         Upcoming availability
       </h2>
       {grouped.length === 0 ? (
-        <p className="mt-3 text-sm text-neutral-500">No upcoming slots yet. Add some above.</p>
+        <p className="text-muted-foreground mt-3 text-sm">No upcoming slots yet. Add some above.</p>
       ) : (
         <div className="mt-3 space-y-5">
           {grouped.map(([day, daySlots]) => (
             <section key={day}>
-              <h3 className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">
-                {formatDayHeading(day)}
-              </h3>
+              <h3 className="text-foreground text-sm font-semibold">{formatDayHeading(day)}</h3>
               <div className="mt-2 flex flex-wrap gap-2">
                 {daySlots.map((s) => (
                   <span
                     key={s.id}
                     className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm ${
                       s.status === 'BOOKED'
-                        ? 'border-neutral-200 bg-neutral-100 text-neutral-600 dark:border-neutral-800 dark:bg-neutral-800 dark:text-neutral-300'
+                        ? 'border-border bg-muted text-muted-foreground'
                         : 'border-green-200 bg-green-50 text-green-800 dark:border-green-900/50 dark:bg-green-950/30 dark:text-green-300'
                     }`}
                   >
@@ -212,7 +210,7 @@ export function AvailabilityPage() {
                         onClick={() => removeSlot(s.id)}
                         aria-label={`Remove ${formatTime(s.startsAt, tz)}`}
                         title="Remove"
-                        className="text-neutral-400 hover:text-red-600 dark:hover:text-red-400"
+                        className="text-muted-foreground hover:text-red-600 dark:hover:text-red-400"
                       >
                         ✕
                       </button>

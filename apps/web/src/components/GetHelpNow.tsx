@@ -35,13 +35,13 @@ export function GetHelpNow() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-xl dark:bg-neutral-900"
+            className="bg-surface max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold">You're not alone</h2>
-                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                <p className="text-muted-foreground mt-1 text-sm">
                   If you are in crisis or thinking about harming yourself, reach out now.
                 </p>
               </div>
@@ -49,7 +49,7 @@ export function GetHelpNow() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="rounded-md px-2 py-1 text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                className="text-muted-foreground hover:bg-muted rounded-md px-2 py-1"
               >
                 ✕
               </button>

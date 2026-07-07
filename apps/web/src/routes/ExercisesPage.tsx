@@ -10,8 +10,7 @@ export async function exercisesLoader({ request }: LoaderFunctionArgs) {
 
 type ExercisesLoaderData = Awaited<ReturnType<typeof exercisesLoader>>;
 
-const selectClass =
-  'rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900';
+const selectClass = 'rounded-md border border-border-strong bg-surface px-3 py-2 text-sm';
 
 const CATEGORY_LABEL = (c: string) =>
   c === 'CBT' ? 'CBT' : c.charAt(0) + c.slice(1).toLowerCase();
@@ -36,7 +35,7 @@ export function ExercisesPage() {
         ← Tools
       </Link>
       <h1 className="mt-1 text-2xl font-bold tracking-tight">Exercises</h1>
-      <p className="mt-1 text-sm text-neutral-500">
+      <p className="text-muted-foreground mt-1 text-sm">
         Short, evidence-informed practices. Pick something that fits the time you have.
       </p>
 
@@ -68,23 +67,23 @@ export function ExercisesPage() {
       </div>
 
       {exercises.length === 0 ? (
-        <p className="mt-8 text-neutral-500">No exercises match those filters.</p>
+        <p className="text-muted-foreground mt-8">No exercises match those filters.</p>
       ) : (
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {exercises.map((e) => (
             <li key={e.id}>
               <Link
                 to={`/tools/exercises/${e.slug}`}
-                className="hover:border-primary-300 flex h-full flex-col rounded-2xl border border-neutral-200 p-5 transition hover:shadow-md dark:border-neutral-800"
+                className="hover:border-primary-300 border-border flex h-full flex-col rounded-2xl border p-5 transition hover:shadow-md"
               >
                 <div className="flex items-center justify-between">
                   <span className="bg-primary-50 text-primary-800 dark:bg-primary-950/50 dark:text-primary-200 rounded-full px-2.5 py-0.5 text-xs font-medium">
                     {CATEGORY_LABEL(e.category)}
                   </span>
-                  <span className="text-xs text-neutral-500">{e.durationMin} min</span>
+                  <span className="text-muted-foreground text-xs">{e.durationMin} min</span>
                 </div>
                 <h2 className="mt-3 font-semibold">{e.title}</h2>
-                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{e.summary}</p>
+                <p className="text-muted-foreground mt-1 text-sm">{e.summary}</p>
               </Link>
             </li>
           ))}
